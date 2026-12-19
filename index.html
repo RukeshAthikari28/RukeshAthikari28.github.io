@@ -1,705 +1,932 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <meta name="description" content="Portfolio of Rukesh Athikari — Associate Product Manager at Teradata focused on Agentic BI, enterprise AI products, growth & CRO, and product analytics.">
+    <title>Rukesh Athikari — Associate Product Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <title>Rukesh Athikari</title>
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('portfolio-theme-v2');
+                if (saved === 'light' || saved === 'dark') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (e) { /* ignore storage errors */ }
+        })();
+    </script>
 </head>
 
 <body>
-    <!-- HEADER SECTION -->
-    <header class="header">
-        <a href="#home" class="logo"><span style="color: blueviolet;">&lt;</span>Rukesh Athikari <span
-                style="color: blueviolet;">&gt;</span></a>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-        <i class='bx bx-menu' id="menu-icon"></i>
+    <!-- Ambient Background -->
+    <div class="bg-decoration" aria-hidden="true">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+        <div class="bg-grid"></div>
+        <div class="cursor-glow" id="cursor-glow"></div>
+    </div>
 
-        <nav class="navbar">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#experience">Experience</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#certificates">Certifications</a>
-            <a href="#education">Education</a>
-            <a href="#contact">Contact</a>
-        </nav>
-        <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
+    <!-- HEADER -->
+    <header class="header" id="site-header">
+        <div class="header-inner">
+            <a href="#home" class="logo" aria-label="Rukesh Athikari Home">
+                <span class="logo-bracket">&lt;</span>Rukesh<span class="logo-accent">.</span><span class="logo-bracket">/&gt;</span>
+            </a>
+
+            <nav class="navbar" id="navbar" aria-label="Primary navigation">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#certificates" class="nav-link">Certifications</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#contact" class="nav-link nav-link-cta">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+                    <i class="bx bx-sun icon-sun" aria-hidden="true"></i>
+                    <i class="bx bx-moon icon-moon" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navbar">
+                    <i class="bx bx-menu" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
     </header>
+    <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
 
-    <!-- Home Section -->
+    <main id="main-content">
+        <!-- HERO SECTION -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="status-pill reveal">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>Associate Product Manager @ Teradata</span>
+                    </div>
 
-    <section style="margin: 75px 0;" id="home" class="home">
-        <div class="home-img">
-            <img src="profile/profile.jpeg" alt="Profile Image">
-        </div>
-        <div class="home-content">
-            <h3>Hello, Myself</h3>
-            <h1>Rukesh Athikari</h1>
-            <h3>And I'm a <span class="multiple-text"></span></h3>
-            <div class="social-media">
-                <a href="https://www.linkedin.com/in/rukeshathikari28/" target="_blank"><i
-                        class='bx bxl-linkedin'></i></a>
-                <a href="https://github.com/RukeshAthikari28" target="_blank"><i class='bx bxl-github'></i></a>
-                <a style="padding: 12px;" href="https://leetcode.com/u/RukeshAthikari/" target="_blank"><svg
-                        xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 24 24" viewBox="0 0 24 24"
-                        id="Leetcode">
-                        <path
-                            d="M22,14.355c0-0.742-0.564-1.346-1.26-1.346H10.676c-0.696,0-1.26,0.604-1.26,1.346s0.563,1.346,1.26,1.346H20.74C21.436,15.702,22,15.098,22,14.355z"
-                            fill="#ffffff" class="color000000 svgShape"></path>
-                        <path
-                            d="M3.482,18.187l4.313,4.361C8.768,23.527,10.113,24,11.598,24c1.485,0,2.83-0.512,3.805-1.494l2.588-2.637c0.51-0.514,0.492-1.365-0.039-1.9c-0.531-0.535-1.375-0.553-1.884-0.039l-2.676,2.607c-0.462,0.467-1.102,0.662-1.809,0.662s-1.346-0.195-1.81-0.662l-4.298-4.363c-0.463-0.467-0.696-1.15-0.696-1.863c0-0.713,0.233-1.357,0.696-1.824l4.285-4.38c0.463-0.467,1.116-0.645,1.822-0.645s1.346,0.195,1.809,0.662l2.676,2.606c0.51,0.515,1.354,0.497,1.885-0.038c0.531-0.536,0.549-1.387,0.039-1.901l-2.588-2.636c-0.649-0.646-1.471-1.116-2.392-1.33l-0.034-0.007l2.447-2.503c0.512-0.514,0.494-1.366-0.037-1.901c-0.531-0.535-1.376-0.552-1.887-0.038L3.482,10.476C2.509,11.458,2,12.813,2,14.311C2,15.809,2.509,17.207,3.482,18.187z"
-                            fill="#ffffff" class="color000000 svgShape"></path>
-                    </svg></a>
-                <a href="mailto:rukeshathikari@gmail.com"><i class='bx bxl-gmail'></i></a>
-            </div>
-            <a href="https://drive.google.com/file/d/1wZNFpk20xWuy_Gdbpx14wr2NpHGWazDW/view?usp=sharing"
-                target="_blank" class="btn">Check Resume</a>
-        </div>
+                    <h1 class="hero-title reveal">
+                        Hi, I'm <span class="text-gradient">Rukesh Athikari</span>
+                    </h1>
 
-    </section>
+                    <p class="hero-subtitle reveal">
+                        <span class="typed-wrapper"><span class="multiple-text">Product Manager</span></span>
+                    </p>
 
-    <!-- About skills -->
-    <section id="about" class="about" style="margin-bottom: 100px;">
-        <div class="about-content">
-            <h2 class="heading">About <span>Me</span> </h2>
-            <h3>I'm a <span>AI Product Engineer</span></h3>
-            <p>Hey, I'm Rukesh Athikari,an AI Product Engineer with a knack for bringing AI to life!
+                    <p class="hero-desc reveal">
+                        I turn user problems and data into shipped products — blending product strategy, growth experimentation, and hands-on AI fluency to drive measurable business outcomes.
+                    </p>
 
-                I bridge the gap between AI engineering, product thinking, and decision intelligence. My expertise?
-                Building intelligent systems with LLMs, RAG, and agentic AI to create scalable, impactful solutions.
+                    <div class="hero-ctas reveal">
+                        <a href="#projects" class="btn btn-primary">
+                            <span>Explore Work</span>
+                            <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://drive.google.com/file/d/1wZNFpk20xWuy_Gdbpx14wr2NpHGWazDW/view?usp=sharing"
+                            target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                            <i class="bx bx-file" aria-hidden="true"></i>
+                            <span>View Resume</span>
+                        </a>
+                    </div>
 
+                    <div class="hero-socials reveal" aria-label="Social links">
+                        <a href="https://www.linkedin.com/in/rukeshathikari28/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                            <i class="bx bxl-linkedin" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://github.com/RukeshAthikari28" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                            <i class="bx bxl-github" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://leetcode.com/u/RukeshAthikari/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode" title="LeetCode">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                <path fill="currentColor" d="M22,14.355c0-0.742-0.564-1.346-1.26-1.346H10.676c-0.696,0-1.26,0.604-1.26,1.346s0.563,1.346,1.26,1.346H20.74C21.436,15.702,22,15.098,22,14.355z"></path>
+                                <path fill="currentColor" d="M3.482,18.187l4.313,4.361C8.768,23.527,10.113,24,11.598,24c1.485,0,2.83-0.512,3.805-1.494l2.588-2.637c0.51-0.514,0.492-1.365-0.039-1.9c-0.531-0.535-1.375-0.553-1.884-0.039l-2.676,2.607c-0.462,0.467-1.102,0.662-1.809,0.662s-1.346-0.195-1.81-0.662l-4.298-4.363c-0.463-0.467-0.696-1.15-0.696-1.863c0-0.713,0.233-1.357,0.696-1.824l4.285-4.38c0.463-0.467,1.116-0.645,1.822-0.645s1.346,0.195,1.809,0.662l2.676,2.606c0.51,0.515,1.354,0.497,1.885-0.038c0.531-0.536,0.549-1.387,0.039-1.901l-2.588-2.636c-0.649-0.646-1.471-1.116-2.392-1.33l-0.034-0.007l2.447-2.503c0.512-0.514,0.494-1.366-0.037-1.901c-0.531-0.535-1.376-0.552-1.887-0.038L3.482,10.476C2.509,11.458,2,12.813,2,14.311C2,15.809,2.509,17.207,3.482,18.187z"></path>
+                            </svg>
+                        </a>
+                        <a href="mailto:rukeshathikari@gmail.com" aria-label="Email" title="Email">
+                            <i class="bx bx-envelope" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
 
-                At Kimaru.ai, I worked on AI-driven dynamic pricing, and as a product intern, I helped turn ideas into
-                tangible MVPs and user stories.
-
-
-                My portfolio includes a RAG Medical Chatbot, a Sentiment Analysis system, and AI automation tools – all
-                built to drive real-world outcomes.
-
-
-                I'm solid on the tech stack: Python, SQL, Spark, AWS, NLP tools, you name it. Plus, I'm certified in AI
-                for Product Management and Agile Scrum, making me a versatile team player.
-
-
-                Passionate about crafting intelligent, user-centric systems where AI innovation meets product impact.
-                Currently exploring AI product, ML engineering, or technical product management opportunities!</p>
-            <!-- <a href="#" class="btn">Read more</a> -->
-        </div>
-    </section>
-
-    <!-- Experience section -->
-    <!-- Experience section -->
-<section id="experience" style="margin-bottom: 120px; font-size: 12px;">
-
-    <h2 class="heading">Experience</h2>
-
-    <!-- Wingify -->
-    <div class="vertical-timeline-element-content bounce-in"
-        style="display: flex; flex-direction: column; gap: 12px;  margin:16px; background: rgba(17, 25, 40, 0.83); color: rgb(255, 255, 255); box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;  border-radius: 6px;">
-        <div class="vertical-timeline-element-content-arrow"
-            style="border-right: 7px solid rgba(255, 255, 255, 0.3);"></div>
-        <div class="sc-jIyAiq cBpVdX">
-             
-            <img src="https://i.postimg.cc/52nL3RLP/wingify-logo-color-1920-1080.jpg" class="sc-lnsxGb kLQxBu">
-            <div class="sc-jSSkKI kJDDgb">
-                <div style="color: white;" class="sc-iqyJx iXisnl">Product Intern</div>
-                <div class="sc-eDHQDy cpwHHu">Sept 2025 - Present</div>
-            </div>
-        </div>
-
-        <div class="sc-UblHX ggylXt">
-            <div style="color: white;" class="sc-fufdwm bEdMEg">
-                • Reduced Product Selection drop-off by ~12% by diagnosing dead-click behavior and redesigning the “Unlock VWO” flow.<br><br>
-                • Improved demo-to-meeting conversions across SMB, Mid-Market, and Enterprise by identifying intent-based drop-offs.<br><br>
-                • Automated 7+ weekly and monthly funnel reports using Google Apps Script, saving ~15 hours/week and removing manual errors.<br><br>
-                • Analyzed acquisition and onboarding funnels to improve starter plan activation, increasing demo-to-paid conversion by 5%.
-            </div><br>
-
-            <div style="color: white;" class="sc-Rjrgp hKmMCe"><b>Skills:</b>
-                <div class="sc-huXwEz jUXGcy">
-                    <div style="display: grid; grid-template-columns: repeat(auto, minmax(197px, 1fr));" class="inner_lang">
-                        <div class="lang_names">Product Analytics </div>
-                        <div class="lang_names">Conversion Rate Optimization (CRO)</div>
-                        <div class="lang_names">Funnel Analysis & Optimization </div>
-                        <div class="lang_names">User Behaviour Analysis </div>
-                        <div class="lang_names">Stakeholder Management </div>
-                        <div class="lang_names">Growth Strategy </div>
+                <div class="hero-visual reveal">
+                    <div class="avatar-ring">
+                        <div class="avatar-frame">
+                            <img src="profile/profile.jpeg" alt="Portrait of Rukesh Athikari" class="avatar-img">
+                        </div>
+                    </div>
+                    <div class="floating-badge badge-top" aria-hidden="true">
+                        <i class="bx bx-compass"></i>
+                        <span>Product Strategy</span>
+                    </div>
+                    <div class="floating-badge badge-bottom" aria-hidden="true">
+                        <i class="bx bx-line-chart"></i>
+                        <span>Growth &amp; CRO</span>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
 
-    <!-- Kimaru.ai -->
-    <div class="vertical-timeline-element-content bounce-in"
-        style="display: flex; flex-direction: column; gap: 12px;  margin:16px; background: rgba(17, 25, 40, 0.83); color: rgb(255, 255, 255); box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;  border-radius: 6px;">
-        <div class="vertical-timeline-element-content-arrow"
-            style="border-right: 7px solid rgba(255, 255, 255, 0.3);"></div>
-        <div class="sc-jIyAiq cBpVdX">
-            <img src="certificate_pictures/kimaru.png" class="sc-lnsxGb kLQxBu">
-            <div class="sc-jSSkKI kJDDgb">
-                <div style="color: white;" class="sc-iqyJx iXisnl">AI Engineer Intern</div>
-                <div class="sc-eDHQDy cpwHHu">Mar 2025 - July 2025</div>
-            </div>
-        </div>
+            <a href="#about" class="scroll-hint" aria-label="Scroll to About section">
+                <span>Scroll</span>
+                <i class="bx bx-chevron-down" aria-hidden="true"></i>
+            </a>
+        </section>
 
-        <div class="sc-UblHX ggylXt">
-            <div style="color: white;" class="sc-fufdwm bEdMEg">
-                • Built AI-based dynamic pricing models with cross-functional teams, improving supply-chain decision accuracy.<br><br>
-                • Documented product requirements, performed sprint planning, and collaborated with engineering teams for deployment via AWS SageMaker.<br><br>
-                • Improved real-time pricing accuracy by 10% through strong experimentation, execution, and stakeholder alignment.
-            </div><br>
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">About</span>
+                    <h2 class="section-title">Turning User Insights &amp; AI Into <span class="text-gradient">Shipped Products</span></h2>
+                </div>
 
-            <div style="color: white;" class="sc-Rjrgp hKmMCe"><b>Skills:</b>
-                <div class="sc-huXwEz jUXGcy">
-                    <div style="display: grid; grid-template-columns: repeat(auto, minmax(197px, 1fr));" class="inner_lang">
-                        <div class="lang_names">AI Agents </div>
-                        <div class="lang_names">Decision Intelligence </div>
-                        <div class="lang_names">Vector Databases </div>
-                        <div class="lang_names">Crew AI </div>
-                        <div class="lang_names">AutoGen </div>
+                <div class="about-grid">
+                    <div class="about-card reveal">
+                        <p class="about-lead">
+                            Hey, I'm <strong>Rukesh Athikari</strong> — an Associate Product Manager at <strong>Teradata</strong>, building user-centric, AI-powered products that move real enterprise metrics.
+                        </p>
+                        <p>
+                            I bridge <strong>user research</strong>, <strong>product analytics</strong>, and <strong>engineering execution</strong>. At Teradata, I lead multi-cloud delivery for Tera Analyze (Wisdom AI) across AWS, Azure, and GCP and drive Agentic BI go-to-market readiness. Previously at Wingify (VWO), I improved acquisition and activation funnels through CRO experimentation and automated growth reporting, and at Kimaru.ai I owned PRDs and sprint execution for AI-driven dynamic pricing models on AWS SageMaker.
+                        </p>
+                        <p>
+                            Earlier as a Product Intern, I partnered with founders to prioritize MVPs, conduct competitive research, and coordinate 100% on-time launches. Paired with hands-on fluency in LLMs, RAG, Python, SQL, and AWS, I translate seamlessly between business goals and technical teams.
+                        </p>
+                        <div class="focus-pills">
+                            <span class="pill"><i class="bx bx-map" aria-hidden="true"></i> Product Strategy &amp; Roadmaps</span>
+                            <span class="pill"><i class="bx bx-trending-up" aria-hidden="true"></i> Growth &amp; CRO</span>
+                            <span class="pill"><i class="bx bx-bulb" aria-hidden="true"></i> AI &amp; LLM Products</span>
+                            <span class="pill"><i class="bx bx-bar-chart-alt-2" aria-hidden="true"></i> Product Analytics</span>
+                        </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- Product Intern (2024) -->
-    <div class="vertical-timeline-element-content bounce-in"
-        style="display: flex; flex-direction: column; margin:16px; gap: 12px; background: rgba(17, 25, 40, 0.83); color: rgb(255, 255, 255); box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;  border-radius: 6px;">
-        <div class="vertical-timeline-element-content-arrow"
-            style="border-right: 7px solid rgba(255, 255, 255, 0.3);"></div>
-        <div class="sc-jIyAiq cBpVdX">
-            <img src="certificate_pictures/productintern.png" class="sc-lnsxGb kLQxBu">
-            <div class="sc-jSSkKI kJDDgb">
-                <div style="color: white;" class="sc-iqyJx iXisnl">Product Intern</div>
-                <div class="sc-eDHQDy cpwHHu">Oct 2024 - Jan 2025</div>
-            </div>
-        </div>
-
-        <div class="sc-UblHX ggylXt">
-            <div style="color: white;" class="sc-fufdwm bEdMEg">
-                • Defined and prioritized MVP features with the founding team, translating 5+ ideas into product requirements and accelerating roadmap delivery by 20%.<br><br>
-                • Performed market and competitor research across 10+ features, identifying 5 high-impact opportunities that improved product–market fit.<br><br>
-                • Coordinated feature launches across cross-functional teams, achieving 100% on-time release and driving a 15% increase in user engagement.
-            </div><br>
-
-            <div style="color: white;" class="sc-Rjrgp hKmMCe"><b>Skills:</b>
-                <div class="sc-huXwEz jUXGcy">
-                    <div style="display: grid; grid-template-columns: repeat(auto, minmax(197px, 1fr));" class="inner_lang">
-                        <div class="lang_names">Market Research</div>
-                        <div class="lang_names">Competitive Analysis</div>
-                        <div class="lang_names">User Research </div>
-                        <div class="lang_names">User Interviews</div>
-                        <div class="lang_names">Go-to-Market Strategy</div>
-                        <div class="lang_names">Product Strategy</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-        <div class="vertical-timeline-element-content bounce-in"
-            style="display: flex; flex-direction: column; margin:16px; gap: 12px; background: rgba(17, 25, 40, 0.83); color: rgb(255, 255, 255); box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;  border-radius: 6px;">
-            <div class="vertical-timeline-element-content-arrow"
-                style="border-right: 7px solid rgba(255, 255, 255, 0.3);"></div>
-            <div class="sc-jIyAiq cBpVdX"><img src="certificate_pictures/sales.png" class="sc-lnsxGb kLQxBu">
-                <div class="sc-jSSkKI kJDDgb">
-                    <div style="color: white;" class="sc-iqyJx iXisnl">Sales and marketing</div>
-                    <div class="sc-eDHQDy cpwHHu">Sep 2023- Dec 2023</div>
-                </div>
-            </div>
-            <div class="sc-UblHX ggylXt">
-                <div style="color: white;" class="sc-fufdwm bEdMEg">
-                </div><br>
-                <div style="color: white;" class="sc-Rjrgp hKmMCe"><b>Skills:</b>
-                    <div class="sc-huXwEz jUXGcy">
-                        <div style="display: grid; grid-template-columns: repeat(auto, minmax(197px, 1fr));"
-                            class="inner_lang">
-
-                            <div class="lang_names">Market Research</div>
-                            <div class="lang_names">Email Marketing</div>
-                            <div class="lang_names">Marketing Strategy</div>
+                    <div class="impact-grid">
+                        <div class="impact-card reveal">
+                            <span class="impact-value">~12%</span>
+                            <span class="impact-label">Drop-off Reduced</span>
+                            <p>Diagnosed dead-clicks and redesigned the "Unlock VWO" selection flow at Wingify.</p>
+                        </div>
+                        <div class="impact-card reveal">
+                            <span class="impact-value">+5%</span>
+                            <span class="impact-label">Demo-to-Paid Lift</span>
+                            <p>Optimized acquisition and onboarding funnels to boost starter plan activation at Wingify.</p>
+                        </div>
+                        <div class="impact-card reveal">
+                            <span class="impact-value">~15h</span>
+                            <span class="impact-label">Saved Every Week</span>
+                            <p>Automated 7+ weekly and monthly funnel reports using Google Apps Script.</p>
+                        </div>
+                        <div class="impact-card reveal">
+                            <span class="impact-value">+20%</span>
+                            <span class="impact-label">Faster Delivery</span>
+                            <p>Prioritized MVP PRDs with founders to accelerate roadmap execution with 100% on-time launches.</p>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Skills Section -->
-    <section id="skills">
-        <h2 class="heading">My <span>Skills</span> </h2>
-        <p style="margin-bottom: 40px; font-size: 18px;
-        text-align: center;
-        font-weight: 600;
-        color: rgb(177, 178, 179); ">Here are some of my skills on which I have been working on for the past 1 year.
-        </p>
-        <div class="skills-container">
-            <div class="skill-card">
-                <h3>Machine Learning</h3>
-                <div class="skills">
-                    <span class="skill"><img class="img" src="skills_pictures/python.svg" alt="">Python</span>
-                    <span class="skill"><img src="skills_pictures/tenserflow.png" class="img" alt=""> TensorFlow</span>
-                    <span class="skill"><img src="skills_pictures/keras.png" class="img" alt=""></i> Keras</span>
-                    <span class="skill"><img src="skills_pictures/jupyter.png" class="img" alt=""> Jupyter</span>
-                    <span class="skill"><img src="skills_pictures/google.svg" class="img" alt=""> Google Colab</span>
-                    <span class="skill"><img src="skills_pictures/sl.png" class="img" alt=""> scikit-learn</span>
-                    <span class="skill"><img src="skills_pictures/stream.png" class="img" alt="">Streamlit</span>
-                </div>
-            </div>
-            <div class="skill-card">
-                <h3>Data Analytics</h3>
-                <div class="skills">
-                    <span class="skill"><img src="skills_pictures/python.svg" class="img" alt=""> Python</span>
-                    <span class="skill"><img src="skills_pictures/pandas.svg" class="img" alt=""> Pandas</span>
-                    <span class="skill"><img src="skills_pictures/numpy.webp" class="img" alt=""> NumPy</span>
-                    <span class="skill"><img src="skills_pictures/matla.png" class="img" alt=""> Matplotlib</span>
-                    <span class="skill"><img src="skills_pictures/seaborn.jpg" class="img" alt=""> Seaborn</span>
-                    <span class="skill"><img src="skills_pictures/tableau.png" class="img" alt=""> Tableau
-                    </span>
-                    <span class="skill"><img src="skills_pictures/excel.png" class="img" alt=""> Excel</span>
-                </div>
-            </div>
-            <div class="skill-card">
-                <h3>Data Bases</h3>
-                <div class="skills">
-                    <span class="skill"><img src="skills_pictures/python.svg" class="img" alt=""> Python</span>
-                    <span class="skill"><img src="skills_pictures/mysql.svg" class="img" alt=""> MySQL</span>
-                    <span class="skill"><img src="skills_pictures/post.png" class="img" alt=""> PostgreSQL</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3>DevOps</h3>
-                <div class="skills">
-                    <span class="skill"><img src="skills_pictures/aws.png" class="img" alt=""> AWS</span>
-                    <span class="skill"><img src="skills_pictures/docker.svg" class="img" alt=""> Docker</span>
-                    <span class="skill"><img src="skills_pictures/flask.svg" class="img" alt=""> Flask</span>
-                    <span class="skill"><img src="skills_pictures/fastapi.svg" class="img" alt=""> FastAPI</span>
-                </div>
-            </div>
-            <div class="skill-card">
-                <h3>AWS</h3>
-                <div class="skills">
-                    <span class="skill"><img src="skills_pictures/lambda.svg" class="img" alt=""> Lambda</span>
-                    <span class="skill"><img src="skills_pictures/ece.svg" class="img" alt=""> EC2</span>
-                    <span class="skill"><img src="skills_pictures/s3.svg" class="img" alt=""> S3</span>
-                    <span class="skill"><img src="skills_pictures/iam.svg" class="img" alt=""> IAM</span>
-                    <span class="skill"><img src="skills_pictures/rds.svg" class="img" alt=""> RDS</span>
-                    <span class="skill"><img src="skills_pictures/sage.jpeg" class="img" alt=""> SageMaker</span>
-                    <span class="skill"><img src="skills_pictures/fargate.png" class="img" alt=""> Fargate</span>
-                </div>
-            </div>
-            <div class="skill-card">
-                <h3>Generative AI</h3>
-                <div class="skills">
-                    <span class="skill"><img src="skills_pictures/python.svg" class="img" alt=""> Python</span>
-                    <span class="skill"><img src="skills_pictures/lang.jpg" class="img" alt=""> Langchain</span>
-                    <span class="skill"><img src="skills_pictures/huggung.png" class="img" alt=""> Huggingface</span>
-                    <span class="skill"><img src="skills_pictures/grad.webp" class="img" alt=""> Groq</span>
-                    <span class="skill"><img src="skills_pictures/lang.svg" class="img" alt=""> LangGraph</span>
-                </div>
-            </div>
-            <div class="skill-card">
-                <h3>Others</h3>
-                <div class="skills">
-                    <span class="skill"><img src="skills_pictures/git.png" class="img" alt=""> Git</span>
-                    <span class="skill"><img src="skills_pictures/github.png" class="img" alt=""> GitHub</span>
-                    <span class="skill"><img src="skills_pictures/action.svg" class="img" alt=""> GitHub Actions</span>
-                    <span class="skill"><img src="skills_pictures/vs.png" class="img" alt=""> Vs Code</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-
-    <section id="projects" class="testimonials">
-        <div class="testimonials-box">
-            <h2 class="heading">My <span>Projects</span></h2>
-            <p style="margin-bottom: 40px; font-size: 25px;
-        text-align: center;
-        font-weight: 600;
-        color: rgb(177, 178, 179); ">Here are my AI-ML Projects
-            </p>
-            <div class="wrapper">
-                <a href="#aibased">
-                    <div class="testimonial-item" id="ai">
-                        <img src="https://img.freepik.com/premium-vector/biotechnology-concept-with-medical-representative-doctor-wearing-vr-observing-human-heart-virtual-healthcare-background_1302-36350.jpg?uid=R175320053&ga=GA1.1.2005274387.1732197697&semt=ais_hybrid"
-                            alt="">
-                        <div class="inner_lang">
-                            <div class="lang_names">Python</div>
-                            <div class="lang_names">langchain</div>
-                            <div class="lang_names">fastapi</div>
-                            <div class="lang_names">Transformers</div>
-                            <div class="lang_names">embeddings</div>
-                            <div class="lang_names">Generative-AI</div>
-                            <div class="lang_names">Fast-API</div>
-                            <div class="lang_names">MongoDB</div>
-                            <div class="lang_names">vector_search</div>
-                            <div class="lang_names">Prompt engineering</div>
-                        </div>
-                        <div class="project_name">AI RAG-based Chatbot</div>
-                    </div>
-                </a>
-
-                <section id="aibased" class="project_detailed" style="display: none;">
-                    <div class="sc-gFtjaa fXcOFK"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-q7mezt"
-                            focusable="false" aria-hidden="true" viewBox="0 0 24 24" data-testid="CloseRoundedIcon"
-                            style="position: absolute; top: 10px; right: 20px; cursor: pointer;">
-                            <path
-                                d="M18.3 5.71a.996.996 0 0 0-1.41 0L12 10.59 7.11 5.7a.996.996 0 0 0-1.41 0c-.39.39-.39 1.02 0 1.41L10.59 12 5.7 16.89c-.39.39-.39 1.02 0 1.41s1.02.39 1.41 0L12 13.41l4.89 4.89c.39.39 1.02.39 1.41 0s.39-1.02 0-1.41L13.41 12l4.89-4.89c.38-.38.38-1.02 0-1.4">
-                            </path>
-                        </svg><img style="width: 700px;
-                    height: 350px;
-                    background-color: rgb(255, 255, 255);
-                    border-radius: 10px;
-                    box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 16px 2px; margin: 30px;"
-                            src="https://img.freepik.com/premium-vector/biotechnology-concept-with-medical-representative-doctor-wearing-vr-observing-human-heart-virtual-healthcare-background_1302-36350.jpg?uid=R175320053&ga=GA1.1.2005274387.1732197697&semt=ais_hybrid"
-                            class="sc-gbwXoZ ubcpl">
-                        <div class="sc-ikngxL XYPYR">AI RAG-based Chatbot</div>
-                        <div class="sc-ftmehX fgyDST">
-                            <div class="sc-jTpVWm bsUtMx">python</div>
-                            <div class="sc-jTpVWm bsUtMx">langchain</div>
-                            <div class="sc-jTpVWm bsUtMx">fastapi</div>
-                            <div class="sc-jTpVWm bsUtMx">Transformers</div>
-                            <div class="sc-jTpVWm bsUtMx">embeddings</div>
-                            <div class="sc-jTpVWm bsUtMx">Genrative-AI</div>
-                            <div class="sc-jTpVWm bsUtMx">Fast-API</div>
-                            <div class="sc-jTpVWm bsUtMx">MongoDB</div>
-                            <div class="sc-jTpVWm bsUtMx">vector_search</div>
-                            <div class="sc-jTpVWm bsUtMx">Prompt engineeering</div>
-                        </div>
-                        <div class="sc-kEsJEW xgfQb">
-                            Developed an AI-powered medical chatbot using Retrieval-Augmented Generation (RAG),
-                            integrating LLMs, FAISS, and
-                            LangChain to enhance information retrieval from authoritative medical sources.
-                            Utilized NLP and Transformer-based models to process complex medical queries, improving
-                            response accuracy by 30% through
-                            semantic search and document chunking for better user experience.</div>
-                        <div class="sc-ljhlHD hVezlV"><a style="background-color: blueviolet;"
-                                href="https://github.com/RukeshAthikari28/AI_RAG_ChatBot" target="new"
-                                class="sc-bAEjGW ftbywb">View Code</a></div>
-                    </div>
-                </section>
-
-                <a href="#sentiment" target="_blank">
-                    <div class="testimonial-item" id="senti">
-                        <img src="https://img.freepik.com/free-vector/emoji-satisfaction-meter-small_78370-2020.jpg?semt=ais_hybrid"
-                            alt="">
-                        <div class="inner_lang">
-                            <div class="lang_names">Natural Language Processing (NLP)</div>
-                            <div class="lang_names">NLTK</div>
-                            <div class="lang_names">Scikit-learn</div>
-                            <div class="lang_names">CountVectorizer</div>
-                            <div class="lang_names">Pandas</div>
-                            <div class="lang_names">Matplotlib</div>
-                            <div class="lang_names">Flask</div>
-                            <div class="lang_names">TF-IDF</div>
-                        </div>
-                        <div class="project_name">Sentiment Analysis on Movie Review System</div>
-                    </div>
-                </a>
-
-                <section id="sentiment" class="project_detailed" style="display: none;">
-                    <div class="sc-gFtjaa fXcOFK"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-q7mezt"
-                            focusable="false" aria-hidden="true" viewBox="0 0 24 24" data-testid="CloseRoundedIcon"
-                            style="position: absolute; top: 10px; right: 20px; cursor: pointer;">
-                            <path
-                                d="M18.3 5.71a.996.996 0 0 0-1.41 0L12 10.59 7.11 5.7a.996.996 0 0 0-1.41 0c-.39.39-.39 1.02 0 1.41L10.59 12 5.7 16.89c-.39.39-.39 1.02 0 1.41s1.02.39 1.41 0L12 13.41l4.89 4.89c.39.39 1.02.39 1.41 0s.39-1.02 0-1.41L13.41 12l4.89-4.89c.38-.38.38-1.02 0-1.4">
-                            </path>
-                        </svg><img style="width: 700px;
-                        height: 350px;
-                        background-color: rgb(255, 255, 255);
-                        border-radius: 10px;
-                        box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 16px 2px; margin: 30px;"
-                            src="https://img.freepik.com/free-vector/emoji-satisfaction-meter-small_78370-2020.jpg?semt=ais_hybrid"
-                            class="sc-gbwXoZ ubcpl">
-                        <div class="sc-ikngxL XYPYR">Sentiment Analysis on Movie Review System</div>
-                        <div class="sc-ftmehX fgyDST">
-                            <div class="sc-jTpVWm bsUtMx">Natural Language Processing (NLP)</div>
-                            <div class="sc-jTpVWm bsUtMx">NLTK</div>
-                            <div class="sc-jTpVWm bsUtMx">Scikit-learn</div>
-                            <div class="sc-jTpVWm bsUtMx">CountVectorizer</div>
-                            <div class="sc-jTpVWm bsUtMx">Pandas</div>
-                            <div class="sc-jTpVWm bsUtMx">Matplotlib</div>
-                            <div class="sc-jTpVWm bsUtMx">Flask</div>
-                            <div class="sc-jTpVWm bsUtMx">TF-IDF</div>
-                        </div>
-                        <div class="sc-kEsJEW xgfQb">
-                            Designed an advanced sentiment analysis model using NLP to classify 50,000+ movie reviews
-                            with 90% accuracy, improving
-                            sentiment classification by 25% over baseline models and addressing limitations of standard
-                            approaches.
-                            Analyzed historical data to uncover sentiment trends, reducing misclassification rates by
-                            20% and delivering a real-time analysis
-                            tool that enhanced audience insights and informed data-driven decision-making.</div>
-                        <div class="sc-ljhlHD hVezlV"><a style="background-color: blueviolet;"
-                                href="https://github.com/RukeshAthikari28/Sentiment_Analysis_project" target="new"
-                                class="sc-bAEjGW ftbywb">View Code</a></div>
-                    </div>
-                </section>
-
-                <a href="#student" target="_blank">
-                    <div class="testimonial-item" id="stu">
-                        <img src="certificate_pictures/student.jpg" alt="">
-                        <div class="inner_lang">
-                            <div class="lang_names">Pandas</div>
-                            <div class="lang_names">NumPy</div>
-                            <div class="lang_names">Scikit-learn</div>
-                            <div class="lang_names">Matplotlib</div>
-                            <div class="lang_names">XGBoost</div>
-                            <div class="lang_names">Flask</div>
-                            <div class="lang_names">Data Modeling</div>
-                        </div>
-                        <div class="project_name">Student Performance Prediction</div>
-                    </div>
-                </a>
-
-                <section id="student" class="project_detailed" style="display: none;">
-                    <div class="sc-gFtjaa fXcOFK"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-q7mezt"
-                            focusable="false" aria-hidden="true" viewBox="0 0 24 24" data-testid="CloseRoundedIcon"
-                            style="position: absolute; top: 10px; right: 20px; cursor: pointer;">
-                            <path
-                                d="M18.3 5.71a.996.996 0 0 0-1.41 0L12 10.59 7.11 5.7a.996.996 0 0 0-1.41 0c-.39.39-.39 1.02 0 1.41L10.59 12 5.7 16.89c-.39.39-.39 1.02 0 1.41s1.02.39 1.41 0L12 13.41l4.89 4.89c.39.39 1.02.39 1.41 0s.39-1.02 0-1.41L13.41 12l4.89-4.89c.38-.38.38-1.02 0-1.4">
-                            </path>
-                        </svg><img style="width: 700px;
-                        height: 350px;
-                        background-color: rgb(255, 255, 255);
-                        border-radius: 10px;
-                        box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 16px 2px; margin: 30px;"
-                            src="certificate_pictures/student.jpg" class="sc-gbwXoZ ubcpl">
-                        <div class="sc-ikngxL XYPYR">Student Performance Prediction</div>
-                        <div class="sc-ftmehX fgyDST">
-                            <div class="sc-jTpVWm bsUtMx">Pandas</div>
-                            <div class="sc-jTpVWm bsUtMx">NumPy</div>
-                            <div class="sc-jTpVWm bsUtMx">Scikit-learn</div>
-                            <div class="sc-jTpVWm bsUtMx">Matplotlib</div>
-                            <div class="sc-jTpVWm bsUtMx">XGBoost </div>
-                            <div class="sc-jTpVWm bsUtMx">Flask</div>
-                            <div class="sc-jTpVWm bsUtMx">Data Modeling</div>
-                        </div>
-                        <div class="sc-kEsJEW xgfQb">
-                            Developed a predictive analytics model to assess student performance using machine learning
-                            techniques, identifying key factors influencing academic success.
-                            Utilized data preprocessing, feature engineering, and regression/classification models,
-                            achieving more than 90% accuracy in predicting student outcomes.
-                            Provided data-driven insights to educators, enabling personalized learning strategies and
-                            improving overall student success rates.
-                        </div>
-                        <div class="sc-ljhlHD hVezlV"><a style="background-color: blueviolet;"
-                                href="https://github.com/RukeshAthikari28/student_performance_project" target="new"
-                                class="sc-bAEjGW ftbywb">View Code</a></div>
-                    </div>
-                </section>
-
-                <a href="#house" target="_blank">
-                    <div class="testimonial-item" id="houses">
-                        <img src="https://img.freepik.com/free-photo/house-model-compass-plan-background-real-estate-concept_1423-179.jpg?uid=R175320053&ga=GA1.1.2005274387.1732197697&semt=ais_hybrid"
-                            alt="">
-                        <div class="inner_lang">
-                            <div class="lang_names">Data Preprocessing</div>
-                            <div class="lang_names">EDA</div>
-                            <div class="lang_names">Feature Engineering</div>
-                            <div class="lang_names">Pandas</div>
-                            <div class="lang_names">Regression models</div>
-                            <div class="lang_names">Scikit-learn</div>
-                        </div>
-                        <div class="project_name">House Price prediction</div>
-                    </div>
-                </a>
-
-                <section id="house" class="project_detailed" style="display: none;">
-                    <div class="sc-gFtjaa fXcOFK"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-q7mezt"
-                            focusable="false" aria-hidden="true" viewBox="0 0 24 24" data-testid="CloseRoundedIcon"
-                            style="position: absolute; top: 10px; right: 20px; cursor: pointer;">
-                            <path
-                                d="M18.3 5.71a.996.996 0 0 0-1.41 0L12 10.59 7.11 5.7a.996.996 0 0 0-1.41 0c-.39.39-.39 1.02 0 1.41L10.59 12 5.7 16.89c-.39.39-.39 1.02 0 1.41s1.02.39 1.41 0L12 13.41l4.89 4.89c.39.39 1.02.39 1.41 0s.39-1.02 0-1.41L13.41 12l4.89-4.89c.38-.38.38-1.02 0-1.4">
-                            </path>
-                        </svg><img style="width: 700px;
-                        height: 350px;
-                        background-color: rgb(255, 255, 255);
-                        border-radius: 10px;
-                        box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 16px 2px; margin: 30px;"
-                            src="https://img.freepik.com/free-photo/house-model-compass-plan-background-real-estate-concept_1423-179.jpg?uid=R175320053&ga=GA1.1.2005274387.1732197697&semt=ais_hybrid"
-                            class="sc-gbwXoZ ubcpl">
-                        <div class="sc-ikngxL XYPYR">House Price prediction</div>
-                        <div class="sc-ftmehX fgyDST">
-                            <div class="sc-jTpVWm bsUtMx">Data Preprocessing</div>
-                            <div class="sc-jTpVWm bsUtMx">Feature Engineering</div>
-                            <div class="sc-jTpVWm bsUtMx">Exploratory Data Analysis (EDA)</div>
-                            <div class="sc-jTpVWm bsUtMx">Pandas</div>
-                            <div class="sc-jTpVWm bsUtMx">Regression models</div>
-                            <div class="sc-jTpVWm bsUtMx">Scikit-learn</div>
-                        </div>
-                        <div class="sc-kEsJEW xgfQb">Built a machine learning model to predict house prices using
-                            structured data and advanced regression techniques, improving accuracy by more than 85% over
-                            baseline models.
-                            Integrated feature selection, data preprocessing, and ensemble learning (Random Forest,
-                            XGBoost, etc.) to enhance model performance.
-                            Developed an end-to-end pipeline, automating data ingestion, preprocessing, model training,
-                            and deployment for real-world applicability in real estate markets.</div>
-                        <div class="sc-ljhlHD hVezlV"><a style="background-color: blueviolet;"
-                                href="https://github.com/RukeshAthikari28/House_Price_prediction" target="new"
-                                class="sc-bAEjGW ftbywb">View Code</a></div>
-                    </div>
-                </section>
-
-                <a href="#pdfs" target="_blank">
-                    <div class="testimonial-item" id="pdf">
-                        <img src="https://www.pdfgear.com/pdf-editor-reader/img/how-to-compare-two-pdf-files-1.png"
-                            alt="">
-                        <div class="inner_lang">
-                            <div class="lang_names">LLMs</div>
-                            <div class="lang_names">Prompt Engineering</div>
-                            <div class="lang_names">PDF Processing</div>
-                            <div class="lang_names">Streamlit</div>
-                            <div class="lang_names">Docker</div>
-                            <div class="lang_names">FAISS</div>
-                            <div class="lang_names">Version Control (Git)</div>
-                        </div>
-                        <div class="project_name">Pdf comparison tool</div>
-                    </div>
-                </a>
-
-                <section id="pdfs" class="project_detailed" style="display: none;">
-                    <div class="sc-gFtjaa fXcOFK"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-q7mezt"
-                            focusable="false" aria-hidden="true" viewBox="0 0 24 24" data-testid="CloseRoundedIcon"
-                            style="position: absolute; top: 10px; right: 20px; cursor: pointer;">
-                            <path
-                                d="M18.3 5.71a.996.996 0 0 0-1.41 0L12 10.59 7.11 5.7a.996.996 0 0 0-1.41 0c-.39.39-.39 1.02 0 1.41L10.59 12 5.7 16.89c-.39.39-.39 1.02 0 1.41s1.02.39 1.41 0L12 13.41l4.89 4.89c.39.39 1.02.39 1.41 0s.39-1.02 0-1.41L13.41 12l4.89-4.89c.38-.38.38-1.02 0-1.4">
-                            </path>
-                        </svg><img style="width: 700px;
-                    height: 350px;
-                    background-color: rgb(255, 255, 255);
-                    border-radius: 10px;
-                    box-shadow: rgba(0, 0, 0, 0.3) 0px 0px 16px 2px; margin: 30px;"
-                            src="https://www.pdfgear.com/pdf-editor-reader/img/how-to-compare-two-pdf-files-1.png"
-                            class="sc-gbwXoZ ubcpl">
-                        <div class="sc-ikngxL XYPYR">Pdf comparison tool</div>
-                        <div class="sc-ftmehX fgyDST">
-                            <div class="sc-jTpVWm bsUtMx">LLMs</div>
-                            <div class="sc-jTpVWm bsUtMx">Prompt Engineering</div>
-                            <div class="sc-jTpVWm bsUtMx">PDF Processing</div>
-                            <div class="sc-jTpVWm bsUtMx">Streamlit</div>
-                            <div class="sc-jTpVWm bsUtMx">Docker</div>
-                            <div class="sc-jTpVWm bsUtMx">FAISS</div>
-                            <div class="sc-jTpVWm bsUtMx">Version Control (Git)</div>
-                        </div>
-                        <div class="sc-kEsJEW xgfQb">
-                            Developed a user-friendly web application using Streamlit that enables users to upload and
-                            compare two PDF documents.
-                            Implemented text extraction using PyMuPDF and designed a custom comparison engine with
-                            difflib to detect and highlight changes.
-                            Used Docker to containerize the application, ensuring consistency across different
-                            environments and simplifying deployment</div>
-                        <div class="sc-ljhlHD hVezlV"><a style="background-color: blueviolet;"
-                                href="https://github.com/RukeshAthikari28/Pdf_comparison_tool" target="new"
-                                class="sc-bAEjGW ftbywb">View Code</a></div>
-                    </div>
-                </section>
-            </div>
-        </div>
-    </section>
-
-    <!-- Certificate section -->
-    <section id="certificates" class="certificate">
-        <h2 class="heading">My <span>Certifications</span></h2>
-        <p style="margin-bottom: 40px; font-size: 25px;
-        text-align: center;
-        font-weight: 600;
-        color: rgb(177, 178, 179); ">Here are my Certificates
-        </p>
-        <div class="certificate-box">
-            <div class="certificate-item">
-                <img style=" box-shadow: none;" src="certificate_pictures/ibm.png" alt="">
-            </div>
-
-            <div class="certificate-item">
-                <img style=" box-shadow: none;" src="certificate_pictures/product.png" alt="">
-            </div>
-
-
-             
-
-            <div class="certificate-item">
-                <img style=" box-shadow: none;" src="certificate_pictures/ml.png" alt="">
-            </div>
-
-            <div class="certificate-item">
-                <img style=" box-shadow: none;" src="certificate_pictures/database.png" alt="">
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- Education Section -->
-    <section id="education" class="qualification section">
-        <h2 style="margin-bottom: 82px;" class="heading section_title">My <span>Education</span></h2>
-        <div class="qualification_container">
-            <div class="timeline">
-                <!-- VIT AP University -->
-                <div class="timeline_item">
-                    <div class="circle_dot"></div>
-                    <h3 class="timeline_title">VIT-AP University</h3>
-                    <p class="timeline_text">Bachelor of Technology</p>
-                    <span class="timeline_data"><i class='bx bx-calendar'></i> 2022 - 2026</span>
+        <!-- EXPERIENCE SECTION -->
+        <section id="experience" class="section section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Product Journey</span>
+                    <h2 class="section-title">Work <span class="text-gradient">Experience</span></h2>
+                    <p class="section-desc">Driving product growth, 0-to-1 MVP execution, and cross-functional AI delivery.</p>
                 </div>
 
-                <!-- Narayana Junior College -->
-                <div class="timeline_item">
-                    <div class="circle_dot"></div>
-                    <h3 class="timeline_title">Narayana Junior College</h3>
-                    <p class="timeline_text">Intermediate College</p>
-                    <span class="timeline_data"><i class='bx bx-calendar'></i> 2019 - 2021</span>
-                </div>
+                <div class="timeline">
+                    <!-- Teradata -->
+                    <article class="timeline-card reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-card-header">
+                            <div class="company-logo-box logo-light">
+                                <img src="certificate_pictures/teradata.png" alt="Teradata logo" loading="lazy">
+                            </div>
+                            <div class="role-meta">
+                                <div class="role-top-row">
+                                    <h3 class="role-title">Associate Product Manager (AI Analytics)</h3>
+                                    <span class="date-badge badge-active">June 2026 – Present</span>
+                                </div>
+                                <p class="company-name">Teradata · Full-time · Bengaluru</p>
+                            </div>
+                        </div>
+                        <ul class="role-bullets">
+                            <li>Led multi-cloud product delivery for <strong>Tera Analyze (Wisdom AI)</strong>, driving AI Studio releases across <strong>3 cloud providers (AWS, Azure, and GCP) within 4 months</strong>, including non-air-gapped deployments; established release readiness criteria, integration testing, and cross-functional defect triage while driving development of air-gapped and Bring Your Own Hardware (BYOH) capabilities.</li>
+                            <li>Improved enterprise user onboarding by driving automated group-to-domain mapping across <strong>2 identity providers (Okta and Microsoft Entra ID)</strong>, enabling group-based user provisioning and reducing reliance on manual, one-by-one access management.</li>
+                            <li>Drove Agentic BI go-to-market readiness by coordinating <strong>5+ cross-functional teams</strong> across Product, Engineering, SRE, Billing, and Sales; validated seller playbooks, enterprise discovery criteria, and pre-production demo environments to support enterprise sales engagements.</li>
+                        </ul>
+                        <div class="tag-row">
+                            <span class="tag">Agentic BI</span>
+                            <span class="tag">Tera Analyze (Wisdom AI)</span>
+                            <span class="tag">AWS · Azure · GCP</span>
+                            <span class="tag">Okta &amp; Entra ID</span>
+                            <span class="tag">Enterprise GTM</span>
+                            <span class="tag">Release Readiness</span>
+                            <span class="tag">Air-Gapped &amp; BYOH</span>
+                        </div>
+                    </article>
 
-                <div class="timeline_item">
-                    <div class="circle_dot"></div>
-                    <h3 class="timeline_title">ZPHS SCHOOL</h3>
-                    <p class="timeline_text">10th Standard</p>
-                    <span class="timeline_data"><i class='bx bx-calendar'></i> 2018 - 2019</span>
+                    <!-- Wingify -->
+                    <article class="timeline-card reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-card-header">
+                            <div class="company-logo-box logo-wingify">
+                                <img src="certificate_pictures/wingify.png" alt="Wingify logo" loading="lazy">
+                            </div>
+                            <div class="role-meta">
+                                <div class="role-top-row">
+                                    <h3 class="role-title">Product Intern</h3>
+                                    <span class="date-badge">Sept 2025 – May 2026</span>
+                                </div>
+                                <p class="company-name">Wingify (VWO)</p>
+                            </div>
+                        </div>
+                        <ul class="role-bullets">
+                            <li>Reduced Product Selection drop-off by <strong>~12%</strong> by diagnosing dead-click behavior and redesigning the "Unlock VWO" flow.</li>
+                            <li>Improved demo-to-meeting conversions across SMB, Mid-Market, and Enterprise segments by identifying intent-based drop-offs.</li>
+                            <li>Automated <strong>7+ weekly and monthly funnel reports</strong> using Google Apps Script, saving ~15 hours/week and eliminating manual errors.</li>
+                            <li>Analyzed acquisition and onboarding funnels to boost starter plan activation, increasing demo-to-paid conversion by <strong>5%</strong>.</li>
+                        </ul>
+                        <div class="tag-row">
+                            <span class="tag">Product Analytics</span>
+                            <span class="tag">CRO</span>
+                            <span class="tag">Funnel Optimization</span>
+                            <span class="tag">User Behaviour Analysis</span>
+                            <span class="tag">Stakeholder Management</span>
+                            <span class="tag">Growth Strategy</span>
+                        </div>
+                    </article>
+
+                    <!-- Kimaru.ai -->
+                    <article class="timeline-card reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-card-header">
+                            <div class="company-logo-box logo-light">
+                                <img src="certificate_pictures/kimaru.png" alt="Kimaru.ai logo" loading="lazy">
+                            </div>
+                            <div class="role-meta">
+                                <div class="role-top-row">
+                                    <h3 class="role-title">AI Engineer Intern</h3>
+                                    <span class="date-badge">Mar 2025 – Jul 2025</span>
+                                </div>
+                                <p class="company-name">Kimaru.ai</p>
+                            </div>
+                        </div>
+                        <ul class="role-bullets">
+                            <li>Built AI-based dynamic pricing models with cross-functional teams, improving supply-chain decision accuracy.</li>
+                            <li>Documented product requirements, ran sprint planning, and collaborated with engineering on deployment via <strong>AWS SageMaker</strong>.</li>
+                            <li>Improved real-time pricing accuracy by <strong>10%</strong> through disciplined experimentation, execution, and stakeholder alignment.</li>
+                        </ul>
+                        <div class="tag-row">
+                            <span class="tag">AI Agents</span>
+                            <span class="tag">Decision Intelligence</span>
+                            <span class="tag">Vector Databases</span>
+                            <span class="tag">CrewAI</span>
+                            <span class="tag">AutoGen</span>
+                            <span class="tag">AWS SageMaker</span>
+                        </div>
+                    </article>
+
+                    <!-- Product Intern (2024) -->
+                    <article class="timeline-card reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-card-header">
+                            <div class="company-logo-box logo-dark">
+                                <img src="certificate_pictures/productintern.png" alt="Product Intern company logo" loading="lazy">
+                            </div>
+                            <div class="role-meta">
+                                <div class="role-top-row">
+                                    <h3 class="role-title">Product Intern</h3>
+                                    <span class="date-badge">Oct 2024 – Jan 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                        <ul class="role-bullets">
+                            <li>Defined and prioritized MVP features with the founding team, translating 5+ ideas into PRDs and accelerating roadmap delivery by <strong>20%</strong>.</li>
+                            <li>Conducted market and competitor research across 10+ features, identifying 5 high-impact opportunities that improved product-market fit.</li>
+                            <li>Coordinated cross-functional feature launches with <strong>100% on-time release</strong>, driving a 15% increase in user engagement.</li>
+                        </ul>
+                        <div class="tag-row">
+                            <span class="tag">Market Research</span>
+                            <span class="tag">Competitive Analysis</span>
+                            <span class="tag">User Research</span>
+                            <span class="tag">User Interviews</span>
+                            <span class="tag">Go-to-Market Strategy</span>
+                            <span class="tag">Product Strategy</span>
+                        </div>
+                    </article>
+
+                    <!-- Sales & Marketing -->
+                    <article class="timeline-card timeline-card-compact reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-card-header">
+                            <div class="company-logo-box logo-green">
+                                <img src="certificate_pictures/sales.png" alt="Sales and Marketing role logo" loading="lazy">
+                            </div>
+                            <div class="role-meta">
+                                <div class="role-top-row">
+                                    <h3 class="role-title">Sales &amp; Marketing</h3>
+                                    <span class="date-badge">Sep 2023 – Dec 2023</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tag-row">
+                            <span class="tag">Market Research</span>
+                            <span class="tag">Email Marketing</span>
+                            <span class="tag">Marketing Strategy</span>
+                        </div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Section -->
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Capabilities</span>
+                    <h2 class="section-title">Product &amp; Technical <span class="text-gradient">Skills</span></h2>
+                    <p class="section-desc">Product leadership, growth analytics, and hands-on AI fluency to partner effectively with engineering teams.</p>
+                </div>
 
-    <section id="contact" class="contact">
-        <h2 class="heading">Contact <span>Me</span></h2>
-        <footer class="footer" style="background-color: #090917;">
-            <div class="social">
-                <p style="color: white;font-size: 30px;
-    font-weight: bold; position: relative;"><a href="https://www.linkedin.com/in/rukeshathikari28/" target="_blank"><i
-                            class='bx bxl-linkedin'></i></a>LinkedIn</p>
-                <p style="color: white;font-size: 30px;
-    font-weight: bold; position: relative;"><a href="https://github.com/RukeshAthikari28" target="_blank"><i
-                            class='bx bxl-github'></i></a>Github</p>
-                <p style="margin-bottom: 2px; margin-top: -3px; color: white;" class="mail"><a
-                        href="mailto:rukeshathikari@gmail.com"><i class='bx bxl-gmail'></i></a>Email</p>
-                <p style="color: white;font-size: 22px;
-    font-weight: bold; position: relative;" class="mail"><a href="tel:+91 8328658441"><i
-                            class='bx bxs-phone-call'></i></a> +91 8328658441</p>
+                <div class="filter-bar reveal" role="tablist" aria-label="Filter skills by category" data-filter-group="skills">
+                    <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="product">Product Management</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="growth">Growth &amp; CRO</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="analytics">Data Analytics</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="genai">Generative AI</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="ml">Machine Learning</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="aws">AWS</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="devops">DevOps</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="databases">Databases</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="others">Tools</button>
+                </div>
+
+                <div class="skills-grid" id="skills-grid">
+                    <div class="skill-card reveal" data-category="product">
+                        <div class="skill-card-head">
+                            <span class="skill-icon-badge"><i class="bx bx-compass" aria-hidden="true"></i></span>
+                            <h3>Product Management</h3>
+                        </div>
+                        <div class="skill-chips">
+                            <span class="skill-chip"><i class="bx bx-target-lock" aria-hidden="true"></i>Product Strategy</span>
+                            <span class="skill-chip"><i class="bx bx-file" aria-hidden="true"></i>PRDs &amp; User Stories</span>
+                            <span class="skill-chip"><i class="bx bx-list-check" aria-hidden="true"></i>Roadmap Prioritization</span>
+                            <span class="skill-chip"><i class="bx bx-group" aria-hidden="true"></i>Stakeholder Management</span>
+                            <span class="skill-chip"><i class="bx bx-rocket" aria-hidden="true"></i>Go-to-Market Strategy</span>
+                            <span class="skill-chip"><i class="bx bx-search-alt" aria-hidden="true"></i>User Research</span>
+                            <span class="skill-chip"><i class="bx bx-radar" aria-hidden="true"></i>Competitive Analysis</span>
+                            <span class="skill-chip"><i class="bx bx-refresh" aria-hidden="true"></i>Agile &amp; Scrum</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card reveal" data-category="growth">
+                        <div class="skill-card-head">
+                            <span class="skill-icon-badge"><i class="bx bx-trending-up" aria-hidden="true"></i></span>
+                            <h3>Growth &amp; CRO</h3>
+                        </div>
+                        <div class="skill-chips">
+                            <span class="skill-chip"><i class="bx bx-filter-alt" aria-hidden="true"></i>Funnel Optimization</span>
+                            <span class="skill-chip"><i class="bx bx-line-chart" aria-hidden="true"></i>Conversion Rate Optimization</span>
+                            <span class="skill-chip"><i class="bx bx-bar-chart" aria-hidden="true"></i>Product Analytics</span>
+                            <span class="skill-chip"><i class="bx bx-pointer" aria-hidden="true"></i>User Behaviour Analysis</span>
+                            <span class="skill-chip"><i class="bx bx-bulb" aria-hidden="true"></i>Growth Strategy</span>
+                            <span class="skill-chip"><i class="bx bx-cog" aria-hidden="true"></i>Report Automation</span>
+                        </div>
+                    </div>
+                    <div class="skill-card reveal" data-category="genai">
+                        <div class="skill-card-head">
+                            <span class="skill-icon-badge"><i class="bx bx-bot" aria-hidden="true"></i></span>
+                            <h3>Generative AI</h3>
+                        </div>
+                        <div class="skill-chips">
+                            <span class="skill-chip"><img src="skills_pictures/python.svg" alt="" loading="lazy">Python</span>
+                            <span class="skill-chip"><img src="skills_pictures/lang.jpg" alt="" loading="lazy">LangChain</span>
+                            <span class="skill-chip"><img src="skills_pictures/lang.svg" alt="" loading="lazy">LangGraph</span>
+                            <span class="skill-chip"><img src="skills_pictures/huggung.png" alt="" loading="lazy">Hugging Face</span>
+                            <span class="skill-chip"><img src="skills_pictures/grad.webp" alt="" loading="lazy">Groq</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card reveal" data-category="ml">
+                        <div class="skill-card-head">
+                            <span class="skill-icon-badge"><i class="bx bx-brain" aria-hidden="true"></i></span>
+                            <h3>Machine Learning</h3>
+                        </div>
+                        <div class="skill-chips">
+                            <span class="skill-chip"><img src="skills_pictures/python.svg" alt="" loading="lazy">Python</span>
+                            <span class="skill-chip"><img src="skills_pictures/tenserflow.png" alt="" loading="lazy">TensorFlow</span>
+                            <span class="skill-chip"><img src="skills_pictures/keras.png" alt="" loading="lazy">Keras</span>
+                            <span class="skill-chip"><img src="skills_pictures/sl.png" alt="" loading="lazy">scikit-learn</span>
+                            <span class="skill-chip"><img src="skills_pictures/jupyter.png" alt="" loading="lazy">Jupyter</span>
+                            <span class="skill-chip"><img src="skills_pictures/google.svg" alt="" loading="lazy">Google Colab</span>
+                            <span class="skill-chip"><img src="skills_pictures/stream.png" alt="" loading="lazy">Streamlit</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card reveal" data-category="analytics">
+                        <div class="skill-card-head">
+                            <span class="skill-icon-badge"><i class="bx bx-bar-chart-alt-2" aria-hidden="true"></i></span>
+                            <h3>Data Analytics</h3>
+                        </div>
+                        <div class="skill-chips">
+                            <span class="skill-chip"><img src="skills_pictures/pandas.svg" alt="" loading="lazy">Pandas</span>
+                            <span class="skill-chip"><img src="skills_pictures/numpy.webp" alt="" loading="lazy">NumPy</span>
+                            <span class="skill-chip"><img src="skills_pictures/matla.png" alt="" loading="lazy">Matplotlib</span>
+                            <span class="skill-chip"><img src="skills_pictures/seaborn.jpg" alt="" loading="lazy">Seaborn</span>
+                            <span class="skill-chip"><img src="skills_pictures/tableau.png" alt="" loading="lazy">Tableau</span>
+                            <span class="skill-chip"><img src="skills_pictures/excel.png" alt="" loading="lazy">Excel</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card reveal" data-category="aws">
+                        <div class="skill-card-head">
+                            <span class="skill-icon-badge"><i class="bx bx-cloud" aria-hidden="true"></i></span>
+                            <h3>AWS</h3>
+                        </div>
+                        <div class="skill-chips">
+                            <span class="skill-chip"><img src="skills_pictures/sage.jpeg" alt="" loading="lazy">SageMaker</span>
+                            <span class="skill-chip"><img src="skills_pictures/lambda.svg" alt="" loading="lazy">Lambda</span>
+                            <span class="skill-chip"><img src="skills_pictures/ece.svg" alt="" loading="lazy">EC2</span>
+                            <span class="skill-chip"><img src="skills_pictures/s3.svg" alt="" loading="lazy">S3</span>
+                            <span class="skill-chip"><img src="skills_pictures/iam.svg" alt="" loading="lazy">IAM</span>
+                            <span class="skill-chip"><img src="skills_pictures/rds.svg" alt="" loading="lazy">RDS</span>
+                            <span class="skill-chip"><img src="skills_pictures/fargate.png" alt="" loading="lazy">Fargate</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card reveal" data-category="devops">
+                        <div class="skill-card-head">
+                            <span class="skill-icon-badge"><i class="bx bx-server" aria-hidden="true"></i></span>
+                            <h3>DevOps &amp; APIs</h3>
+                        </div>
+                        <div class="skill-chips">
+                            <span class="skill-chip"><img src="skills_pictures/aws.png" alt="" loading="lazy">AWS</span>
+                            <span class="skill-chip"><img src="skills_pictures/docker.svg" alt="" loading="lazy">Docker</span>
+                            <span class="skill-chip"><img src="skills_pictures/fastapi.svg" alt="" loading="lazy">FastAPI</span>
+                            <span class="skill-chip"><img src="skills_pictures/flask.svg" alt="" loading="lazy">Flask</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card reveal" data-category="databases">
+                        <div class="skill-card-head">
+                            <span class="skill-icon-badge"><i class="bx bx-data" aria-hidden="true"></i></span>
+                            <h3>Databases</h3>
+                        </div>
+                        <div class="skill-chips">
+                            <span class="skill-chip"><img src="skills_pictures/mysql.svg" alt="" loading="lazy">MySQL</span>
+                            <span class="skill-chip"><img src="skills_pictures/post.png" alt="" loading="lazy">PostgreSQL</span>
+                            <span class="skill-chip"><img src="skills_pictures/mangodb.jpeg" alt="" loading="lazy">MongoDB</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card reveal" data-category="others">
+                        <div class="skill-card-head">
+                            <span class="skill-icon-badge"><i class="bx bx-wrench" aria-hidden="true"></i></span>
+                            <h3>Tools &amp; Others</h3>
+                        </div>
+                        <div class="skill-chips">
+                            <span class="skill-chip"><img src="skills_pictures/git.png" alt="" loading="lazy">Git</span>
+                            <span class="skill-chip"><img src="skills_pictures/github.png" alt="" loading="lazy">GitHub</span>
+                            <span class="skill-chip"><img src="skills_pictures/action.svg" alt="" loading="lazy">GitHub Actions</span>
+                            <span class="skill-chip"><img src="skills_pictures/vs.png" alt="" loading="lazy">VS Code</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </footer>
+        </section>
 
-    </section>
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="section section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Hands-On Portfolio</span>
+                    <h2 class="section-title">AI Products &amp; <span class="text-gradient">Projects</span></h2>
+                    <p class="section-desc">End-to-end AI, NLP, and analytics builds showing problem framing, execution, and measurable outcomes.</p>
+                </div>
 
-    <!-- Footer Section -->
+                <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by category" data-filter-group="projects">
+                    <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All Projects</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="genai">GenAI &amp; LLMs</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="nlp">NLP</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="ml">Predictive ML</button>
+                </div>
 
+                <div class="projects-grid" id="projects-grid">
+                    <!-- Project 1: AI RAG Chatbot -->
+                    <article class="project-card reveal" data-category="genai" data-project-id="aibased">
+                        <div class="project-media">
+                            <img src="https://img.freepik.com/premium-vector/biotechnology-concept-with-medical-representative-doctor-wearing-vr-observing-human-heart-virtual-healthcare-background_1302-36350.jpg?uid=R175320053&ga=GA1.1.2005274387.1732197697&semt=ais_hybrid"
+                                alt="AI RAG-based Chatbot illustration" loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <span class="project-category-badge">GenAI &amp; LLMs</span>
+                            <h3 class="project-title">AI RAG-based Medical Chatbot</h3>
+                            <p class="project-summary">
+                                Retrieval-Augmented Generation chatbot using LLMs, FAISS, and LangChain — improving medical query accuracy by 30%.
+                            </p>
+                            <div class="tag-row">
+                                <span class="tag">Python</span>
+                                <span class="tag">LangChain</span>
+                                <span class="tag">FastAPI</span>
+                                <span class="tag">MongoDB</span>
+                                <span class="tag tag-more">+5 more</span>
+                            </div>
+                            <div class="project-footer">
+                                <button type="button" class="btn-text open-project-modal" data-project="aibased">
+                                    <span>View Details</span>
+                                    <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+                                </button>
+                                <a href="https://github.com/RukeshAthikari28/AI_RAG_ChatBot" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="View AI RAG-based Chatbot code on GitHub" title="View Code">
+                                    <i class="bx bxl-github" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: PDF Comparison Tool -->
+                    <article class="project-card reveal" data-category="genai" data-project-id="pdfs">
+                        <div class="project-media">
+                            <img src="https://www.pdfgear.com/pdf-editor-reader/img/how-to-compare-two-pdf-files-1.png"
+                                alt="PDF comparison tool preview" loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <span class="project-category-badge">GenAI &amp; LLMs</span>
+                            <h3 class="project-title">PDF Comparison Tool</h3>
+                            <p class="project-summary">
+                                Containerized Streamlit app powered by PyMuPDF and a custom diff engine to upload, compare, and highlight PDF changes.
+                            </p>
+                            <div class="tag-row">
+                                <span class="tag">LLMs</span>
+                                <span class="tag">Streamlit</span>
+                                <span class="tag">Docker</span>
+                                <span class="tag">FAISS</span>
+                                <span class="tag tag-more">+3 more</span>
+                            </div>
+                            <div class="project-footer">
+                                <button type="button" class="btn-text open-project-modal" data-project="pdfs">
+                                    <span>View Details</span>
+                                    <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+                                </button>
+                                <a href="https://github.com/RukeshAthikari28/Pdf_comparison_tool" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="View PDF comparison tool code on GitHub" title="View Code">
+                                    <i class="bx bxl-github" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Sentiment Analysis -->
+                    <article class="project-card reveal" data-category="nlp" data-project-id="sentiment">
+                        <div class="project-media">
+                            <img src="https://img.freepik.com/free-vector/emoji-satisfaction-meter-small_78370-2020.jpg?semt=ais_hybrid"
+                                alt="Sentiment Analysis satisfaction meter illustration" loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <span class="project-category-badge">NLP</span>
+                            <h3 class="project-title">Sentiment Analysis on Movie Reviews</h3>
+                            <p class="project-summary">
+                                NLP classification pipeline over 50,000+ reviews achieving 90% accuracy and reducing misclassifications by 20%.
+                            </p>
+                            <div class="tag-row">
+                                <span class="tag">NLP</span>
+                                <span class="tag">NLTK</span>
+                                <span class="tag">scikit-learn</span>
+                                <span class="tag">Flask</span>
+                                <span class="tag tag-more">+4 more</span>
+                            </div>
+                            <div class="project-footer">
+                                <button type="button" class="btn-text open-project-modal" data-project="sentiment">
+                                    <span>View Details</span>
+                                    <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+                                </button>
+                                <a href="https://github.com/RukeshAthikari28/Sentiment_Analysis_project" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="View Sentiment Analysis code on GitHub" title="View Code">
+                                    <i class="bx bxl-github" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Student Performance -->
+                    <article class="project-card reveal" data-category="ml" data-project-id="student">
+                        <div class="project-media">
+                            <img src="certificate_pictures/student.jpg"
+                                alt="Student performance prediction visual" loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <span class="project-category-badge">Predictive ML</span>
+                            <h3 class="project-title">Student Performance Prediction</h3>
+                            <p class="project-summary">
+                                Predictive analytics model achieving 90%+ accuracy to identify key factors influencing academic outcomes.
+                            </p>
+                            <div class="tag-row">
+                                <span class="tag">XGBoost</span>
+                                <span class="tag">scikit-learn</span>
+                                <span class="tag">Pandas</span>
+                                <span class="tag">Flask</span>
+                                <span class="tag tag-more">+3 more</span>
+                            </div>
+                            <div class="project-footer">
+                                <button type="button" class="btn-text open-project-modal" data-project="student">
+                                    <span>View Details</span>
+                                    <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+                                </button>
+                                <a href="https://github.com/RukeshAthikari28/student_performance_project" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="View Student Performance Prediction code on GitHub" title="View Code">
+                                    <i class="bx bxl-github" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 5: House Price Prediction -->
+                    <article class="project-card reveal" data-category="ml" data-project-id="house">
+                        <div class="project-media">
+                            <img src="https://img.freepik.com/free-photo/house-model-compass-plan-background-real-estate-concept_1423-179.jpg?uid=R175320053&ga=GA1.1.2005274387.1732197697&semt=ais_hybrid"
+                                alt="House model on real estate blueprint" loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <span class="project-category-badge">Predictive ML</span>
+                            <h3 class="project-title">House Price Prediction</h3>
+                            <p class="project-summary">
+                                End-to-end ensemble regression pipeline using Random Forest and XGBoost, boosting accuracy 85%+ over baseline.
+                            </p>
+                            <div class="tag-row">
+                                <span class="tag">Feature Engineering</span>
+                                <span class="tag">EDA</span>
+                                <span class="tag">Regression</span>
+                                <span class="tag">scikit-learn</span>
+                                <span class="tag tag-more">+2 more</span>
+                            </div>
+                            <div class="project-footer">
+                                <button type="button" class="btn-text open-project-modal" data-project="house">
+                                    <span>View Details</span>
+                                    <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+                                </button>
+                                <a href="https://github.com/RukeshAthikari28/House_Price_prediction" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="View House Price Prediction code on GitHub" title="View Code">
+                                    <i class="bx bxl-github" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATIONS SECTION -->
+        <section id="certificates" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Credentials</span>
+                    <h2 class="section-title">My <span class="text-gradient">Certifications</span></h2>
+                    <p class="section-desc">Click any certificate to inspect it in full size.</p>
+                </div>
+
+                <div class="certs-grid">
+                    <button type="button" class="cert-card reveal" data-cert-index="0" aria-label="Preview AI for Product Management Certificate">
+                        <div class="cert-thumb cert-thumb-badge">
+                            <img src="certificate_pictures/product.png" alt="AI for Product Management badge from Google Cloud, Pendo, and Mind the Product" loading="lazy">
+                            <span class="cert-zoom-hint"><i class="bx bx-zoom-in" aria-hidden="true"></i> View</span>
+                        </div>
+                        <div class="cert-meta">
+                            <h3>AI for Product Management</h3>
+                            <p>Google Cloud × Pendo × Mind the Product</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="cert-card reveal" data-cert-index="1" aria-label="Preview IBM SkillsBuild Data Analytics Internship Certificate">
+                        <div class="cert-thumb">
+                            <img src="certificate_pictures/ibm.png" alt="IBM SkillsBuild Summer Internship Certificate in Data Analytics" loading="lazy">
+                            <span class="cert-zoom-hint"><i class="bx bx-zoom-in" aria-hidden="true"></i> View</span>
+                        </div>
+                        <div class="cert-meta">
+                            <h3>IBM SkillsBuild Internship — Data Analytics</h3>
+                            <p>CSRBOX Foundation × IBM SkillsBuild · Jun–Aug 2024</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="cert-card reveal" data-cert-index="2" aria-label="Preview Machine Learning Engineering Learning Path Certificate">
+                        <div class="cert-thumb">
+                            <img src="certificate_pictures/ml.png" alt="LinkedIn Learning Certificate: Explore a Career in Machine Learning Engineering" loading="lazy">
+                            <span class="cert-zoom-hint"><i class="bx bx-zoom-in" aria-hidden="true"></i> View</span>
+                        </div>
+                        <div class="cert-meta">
+                            <h3>Explore a Career in Machine Learning Engineering</h3>
+                            <p>LinkedIn Learning · Jan 2024 · 11h 50m</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="cert-card reveal" data-cert-index="3" aria-label="Preview Database Development Learning Path Certificate">
+                        <div class="cert-thumb">
+                            <img src="certificate_pictures/database.png" alt="LinkedIn Learning Certificate: Explore a Career in Database Development" loading="lazy">
+                            <span class="cert-zoom-hint"><i class="bx bx-zoom-in" aria-hidden="true"></i> View</span>
+                        </div>
+                        <div class="cert-meta">
+                            <h3>Explore a Career in Database Development</h3>
+                            <p>LinkedIn Learning · Jan 2024 · 7h 2m</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION SECTION -->
+        <section id="education" class="section section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Academic Background</span>
+                    <h2 class="section-title">My <span class="text-gradient">Education</span></h2>
+                </div>
+
+                <div class="edu-timeline">
+                    <article class="edu-card reveal">
+                        <div class="edu-dot" aria-hidden="true"></div>
+                        <div class="edu-content">
+                            <span class="date-badge badge-active"><i class="bx bx-calendar" aria-hidden="true"></i> 2022 – 2026</span>
+                            <h3>VIT-AP University</h3>
+                            <p>Bachelor of Technology (B.Tech)</p>
+                        </div>
+                    </article>
+
+                    <article class="edu-card reveal">
+                        <div class="edu-dot" aria-hidden="true"></div>
+                        <div class="edu-content">
+                            <span class="date-badge"><i class="bx bx-calendar" aria-hidden="true"></i> 2019 – 2021</span>
+                            <h3>Narayana Junior College</h3>
+                            <p>Intermediate College</p>
+                        </div>
+                    </article>
+
+                    <article class="edu-card reveal">
+                        <div class="edu-dot" aria-hidden="true"></div>
+                        <div class="edu-content">
+                            <span class="date-badge"><i class="bx bx-calendar" aria-hidden="true"></i> 2018 – 2019</span>
+                            <h3>ZPHS School</h3>
+                            <p>10th Standard</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Get In Touch</span>
+                    <h2 class="section-title">Let's Build Something <span class="text-gradient">Impactful</span></h2>
+                    <p class="section-desc">Always happy to connect on Agentic BI, AI products, enterprise SaaS, and Product Management.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-info reveal">
+                        <div class="contact-cards">
+                            <div class="contact-card">
+                                <span class="contact-icon"><i class="bx bx-envelope" aria-hidden="true"></i></span>
+                                <div class="contact-detail">
+                                    <span class="contact-label">Email</span>
+                                    <a href="mailto:rukeshathikari@gmail.com">rukeshathikari@gmail.com</a>
+                                </div>
+                                <button type="button" class="copy-btn" id="copy-email-btn" data-copy="rukeshathikari@gmail.com" aria-label="Copy email address" title="Copy email">
+                                    <i class="bx bx-copy" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <a href="tel:+918328658441" class="contact-card contact-card-link">
+                                <span class="contact-icon"><i class="bx bx-phone" aria-hidden="true"></i></span>
+                                <div class="contact-detail">
+                                    <span class="contact-label">Phone</span>
+                                    <span>+91 8328658441</span>
+                                </div>
+                                <i class="bx bx-right-arrow-alt contact-arrow" aria-hidden="true"></i>
+                            </a>
+
+                            <a href="https://www.linkedin.com/in/rukeshathikari28/" target="_blank" rel="noopener noreferrer" class="contact-card contact-card-link">
+                                <span class="contact-icon"><i class="bx bxl-linkedin" aria-hidden="true"></i></span>
+                                <div class="contact-detail">
+                                    <span class="contact-label">LinkedIn</span>
+                                    <span>in/rukeshathikari28</span>
+                                </div>
+                                <i class="bx bx-link-external contact-arrow" aria-hidden="true"></i>
+                            </a>
+
+                            <a href="https://github.com/RukeshAthikari28" target="_blank" rel="noopener noreferrer" class="contact-card contact-card-link">
+                                <span class="contact-icon"><i class="bx bxl-github" aria-hidden="true"></i></span>
+                                <div class="contact-detail">
+                                    <span class="contact-label">GitHub</span>
+                                    <span>@RukeshAthikari28</span>
+                                </div>
+                                <i class="bx bx-link-external contact-arrow" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <form class="contact-form reveal" id="contact-form" novalidate>
+                        <h3>Send a quick message</h3>
+                        <p class="form-note">Opens your email client pre-filled with your message.</p>
+                        <div class="form-group">
+                            <label for="sender-name">Your Name</label>
+                            <input type="text" id="sender-name" name="name" placeholder="Jane Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sender-email">Your Email</label>
+                            <input type="email" id="sender-email" name="email" placeholder="jane@company.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sender-message">Message</label>
+                            <textarea id="sender-message" name="message" rows="4" placeholder="Hi Rukesh, I'd love to connect about..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="bx bx-send" aria-hidden="true"></i>
+                            <span>Compose Email</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
     <footer class="footer">
-        <p class="copyright">
-            © RukeshAthikari - All Rights Reserved
-        </p>
+        <div class="container footer-inner">
+            <a href="#home" class="logo footer-logo">
+                <span class="logo-bracket">&lt;</span>Rukesh<span class="logo-accent">.</span><span class="logo-bracket">/&gt;</span>
+            </a>
+            <p class="copyright">© <span id="current-year">2026</span> Rukesh Athikari. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
     </footer>
+
+    <!-- BACK TO TOP -->
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+        <i class="bx bx-up-arrow-alt" aria-hidden="true"></i>
+    </button>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" hidden>
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" id="project-modal-close" aria-label="Close project details">
+                <i class="bx bx-x" aria-hidden="true"></i>
+            </button>
+            <div class="modal-media">
+                <img id="modal-project-img" src="" alt="">
+            </div>
+            <div class="modal-content">
+                <span class="project-category-badge modal-category" id="modal-project-category"></span>
+                <h2 id="modal-project-title" class="modal-title"></h2>
+                <div class="tag-row" id="modal-project-tags"></div>
+                <p id="modal-project-desc" class="modal-desc"></p>
+                <div class="modal-actions">
+                    <a id="modal-project-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        <i class="bx bxl-github" aria-hidden="true"></i>
+                        <span>View Code on GitHub</span>
+                    </a>
+                    <button type="button" class="btn btn-secondary" id="project-modal-done">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CERTIFICATE LIGHTBOX MODAL -->
+    <div class="modal-backdrop" id="cert-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+        <div class="lightbox-dialog">
+            <button type="button" class="modal-close" id="lightbox-close" aria-label="Close certificate preview">
+                <i class="bx bx-x" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous certificate">
+                <i class="bx bx-chevron-left" aria-hidden="true"></i>
+            </button>
+            <div class="lightbox-body">
+                <div class="lightbox-img-wrap">
+                    <img id="lightbox-img" src="" alt="">
+                </div>
+                <div class="lightbox-caption">
+                    <h3 id="lightbox-title"></h3>
+                    <p id="lightbox-issuer"></p>
+                </div>
+            </div>
+            <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next certificate">
+                <i class="bx bx-chevron-right" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
     <script src="script.js"></script>
 </body>
