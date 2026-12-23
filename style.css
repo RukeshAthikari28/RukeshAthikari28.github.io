@@ -42,7 +42,6 @@
     --accent-cyan: #d97706;
     --gradient: linear-gradient(135deg, #c24917 0%, #ea662c 52%, #d97706 100%);
     --header-bg: rgba(252, 251, 249, 0.88);
-    --grid-color: rgba(24, 24, 27, 0.022);
     --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.03), 0 8px 24px rgba(24, 24, 27, 0.045);
     --shadow-hover: 0 4px 10px rgba(24, 24, 27, 0.04), 0 16px 36px rgba(24, 24, 27, 0.075);
     --shadow-lg: 0 24px 64px rgba(24, 24, 27, 0.14);
@@ -75,7 +74,6 @@
     --accent-cyan: #f59e0b;
     --gradient: linear-gradient(135deg, #fb9a6f 0%, #f37440 48%, #f59e0b 100%);
     --header-bg: rgba(12, 12, 14, 0.84);
-    --grid-color: rgba(255, 255, 255, 0.025);
     --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.24);
     --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.36);
     --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
@@ -178,17 +176,6 @@ button {
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
-}
-
-.bg-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
 }
 
 .bg-orb {
@@ -937,7 +924,25 @@ body.has-pointer .cursor-glow {
     top: 8px;
     bottom: 8px;
     width: 2px;
-    background: linear-gradient(to bottom, var(--accent), rgba(243, 116, 64, 0.15));
+    background: var(--border);
+    border-radius: 2px;
+}
+
+.timeline-progress-line {
+    position: absolute;
+    left: 11px;
+    top: 8px;
+    width: 2px;
+    height: var(--tp, 0%);
+    max-height: calc(100% - 16px);
+    background: linear-gradient(to bottom, #f37440, #f59e0b);
+    border-radius: 2px;
+    z-index: 1;
+    transition: height 0.08s linear;
+}
+
+.edu-timeline .timeline-progress-line {
+    left: 9px;
 }
 
 .timeline-card {
@@ -2029,6 +2034,352 @@ body.has-pointer .cursor-glow {
 }
 
 /* ==========================================================================
+   Creative Animations & Motion System
+   ========================================================================== */
+
+/* Floating Ambient Micro-Particles */
+.bg-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bg-particle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.14;
+    animation: particleFloat var(--dur, 18s) ease-in-out var(--delay, 0s) infinite alternate;
+    will-change: transform;
+}
+
+[data-theme="dark"] .bg-particle {
+    opacity: 0.24;
+}
+
+@keyframes particleFloat {
+    0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.08; }
+    50% { opacity: 0.24; }
+    100% { transform: translate3d(var(--dx, 24px), var(--dy, -36px), 0) scale(1.25); opacity: 0.1; }
+}
+
+/* Sliding Active Pill Indicator in Header Nav */
+.navbar {
+    position: relative;
+}
+
+.nav-indicator {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    height: 34px;
+    width: 0;
+    border-radius: var(--radius-pill);
+    background: var(--surface-chip);
+    transform: translate3d(var(--ix, 0px), -50%, 0);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+}
+
+.nav-indicator.ready {
+    opacity: 1;
+}
+
+.navbar .nav-link {
+    position: relative;
+    z-index: 1;
+}
+
+@media (min-width: 1025px) {
+    .navbar.has-indicator .nav-link:not(.nav-link-cta).active {
+        background: transparent;
+    }
+}
+
+/* Staggered Hero Entrance Choreography */
+.hero-anim {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    filter: blur(4px);
+    animation: heroEnter 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(0.08s + var(--d, 0) * 0.09s);
+}
+
+@keyframes heroEnter {
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: blur(0);
+    }
+}
+
+.hero-visual {
+    animation: heroVisualEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+@keyframes heroVisualEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translate3d(0, 16px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translate3d(0, 0, 0);
+    }
+}
+
+/* Orbital Dashed Rings Around Portrait */
+.orbital-svg {
+    position: absolute;
+    width: min(430px, 92vw);
+    height: min(430px, 92vw);
+    color: var(--accent);
+    opacity: 0.26;
+    pointer-events: none;
+    z-index: 0;
+    overflow: visible;
+}
+
+.orbit-ring-outer {
+    transform-origin: 210px 210px;
+    animation: orbitSpin 42s linear infinite;
+}
+
+.orbit-ring-inner {
+    transform-origin: 210px 210px;
+    animation: orbitSpinReverse 32s linear infinite;
+    opacity: 0.7;
+}
+
+.orbit-node-group {
+    transform-origin: 210px 210px;
+    animation: orbitSpin 18s linear infinite;
+}
+
+.orbit-node-reverse {
+    animation: orbitSpinReverse 24s linear infinite;
+}
+
+.orbit-dot {
+    fill: var(--accent);
+    opacity: 0.9;
+}
+
+.orbit-dot-soft {
+    fill: var(--accent-cyan);
+    opacity: 0.85;
+}
+
+@keyframes orbitSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes orbitSpinReverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+}
+
+.avatar-ring {
+    z-index: 1;
+}
+
+.floating-badge {
+    z-index: 2;
+}
+
+.badge-side {
+    top: 46%;
+    right: -8%;
+    animation: floatBadgeC 5.5s ease-in-out infinite;
+}
+
+@keyframes floatBadgeC {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+/* Infinite Seamless Marquee Ribbon */
+.marquee-section {
+    position: relative;
+    overflow: hidden;
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-alt);
+    mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 32s linear infinite;
+    will-change: transform;
+}
+
+.marquee-section:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee-content {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding-right: 28px;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.marquee-sep {
+    color: var(--accent);
+    font-size: 0.78rem;
+    opacity: 0.75;
+}
+
+@keyframes marqueeScroll {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Subtle Accent Underline Draw on Section Headers */
+.section-header::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin: 16px auto 0;
+    border-radius: var(--radius-pill);
+    background: var(--gradient);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.section-header.visible::after {
+    transform: scaleX(1);
+}
+
+/* Bottom Accent Sweep Bar on Project Cards */
+.project-card {
+    position: relative;
+}
+
+.project-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--gradient);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 2;
+}
+
+.project-card:hover::before {
+    transform: scaleX(1);
+}
+
+/* Tactile Card Pop on Filter Switch */
+@keyframes cardPop {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.filter-pop {
+    animation: cardPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Magnetic Transition Smoothing */
+.magnetic,
+.hero-socials a {
+    will-change: transform;
+}
+
+/* 3D Tilt Cards */
+.tilt-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+/* Copy Check Pop */
+@keyframes checkPop {
+    0% { transform: scale(0.6) rotate(-15deg); }
+    65% { transform: scale(1.2) rotate(4deg); }
+    100% { transform: scale(1) rotate(0); }
+}
+
+.copy-btn.copied {
+    color: #16a34a;
+    border-color: rgba(22, 163, 74, 0.4);
+    background: rgba(22, 163, 74, 0.09);
+}
+
+.copy-btn.copied i {
+    animation: checkPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle Icon Wiggle on Skill Chip Hover */
+.skill-chip:hover i {
+    transform: scale(1.18) rotate(-6deg);
+}
+
+.skill-chip i {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Edu timeline neutral rail so orange progress line draws over it */
+.edu-timeline::before {
+    background: var(--border);
+}
+
+/* Responsive hide for side badge & orbital ring scaling */
+@media (max-width: 1180px) {
+    .badge-side {
+        display: none;
+    }
+}
+
+@media (max-width: 1024px) {
+    .nav-indicator {
+        display: none;
+    }
+
+    .orbital-svg {
+        width: min(390px, 88vw);
+        height: min(390px, 88vw);
+    }
+}
+
+@media (max-width: 720px) {
+    .timeline-progress-line {
+        left: 7px;
+    }
+
+    .marquee-content {
+        font-size: 0.85rem;
+        gap: 20px;
+        padding-right: 20px;
+    }
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1024px) {
@@ -2237,11 +2588,30 @@ body.has-pointer .cursor-glow {
     .status-dot,
     .scroll-hint i,
     .bg-orb,
+    .bg-particle,
     .text-gradient,
     .badge-top,
     .badge-bottom,
+    .badge-side,
+    .orbit-ring-outer,
+    .orbit-ring-inner,
+    .orbit-node-group,
+    .marquee-track,
+    .hero-anim,
+    .hero-visual,
     .timeline-card:first-child .timeline-marker {
-        animation: none;
+        animation: none !important;
+    }
+
+    .hero-anim,
+    .hero-visual {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+    }
+
+    .timeline-progress-line {
+        display: none;
     }
 
     .cursor-glow {

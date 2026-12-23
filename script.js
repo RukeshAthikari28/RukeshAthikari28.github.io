@@ -97,13 +97,48 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canHover = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
+    /* ----------------------------------------------------------------------
+       Sliding Active Pill Indicator in Desktop Navbar
+       ---------------------------------------------------------------------- */
+    const navIndicator = document.getElementById('nav-indicator');
+    function moveNavIndicator(activeLink) {
+        if (!navIndicator || !navbar || !activeLink || window.innerWidth <= 1024) return;
+        if (activeLink.classList.contains('nav-link-cta')) {
+            navIndicator.classList.remove('ready');
+            navbar.classList.remove('has-indicator');
+            return;
+        }
+        const navRect = navbar.getBoundingClientRect();
+        const linkRect = activeLink.getBoundingClientRect();
+        navIndicator.style.setProperty('--ix', `${linkRect.left - navRect.left}px`);
+        navIndicator.style.width = `${linkRect.width}px`;
+        navIndicator.classList.add('ready');
+        navbar.classList.add('has-indicator');
+    }
+
+    requestAnimationFrame(() => {
+        const initialActive = navbar ? navbar.querySelector('.nav-link.active') : null;
+        if (initialActive) moveNavIndicator(initialActive);
+    });
+    window.addEventListener('resize', () => {
+        const currentActive = navbar ? navbar.querySelector('.nav-link.active') : null;
+        if (currentActive) moveNavIndicator(currentActive);
+    }, { passive: true });
+
     /* ----------------------------------------------------------------------
        Scroll Progress, Sticky Header, Back to Top & Scroll-Spy
        ---------------------------------------------------------------------- */
     const navLinks = Array.from(document.querySelectorAll('.navbar .nav-link'));
     const sections = Array.from(document.querySelectorAll('main section[id]'));
+    const progressTimelines = Array.from(document.querySelectorAll('[data-progress-timeline]'));
+    const heroVisual = document.querySelector('.hero-visual');
+    const heroBadges = Array.from(document.querySelectorAll('.hero-visual .floating-badge'));
 
-    function handleScroll() {
+    let scrollRaf = null;
+    function updateScrollEffects() {
         const scrollY = window.scrollY;
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
         const progress = maxScroll > 0 ? Math.min((scrollY / maxScroll) * 100, 100) : 0;
@@ -111,10 +146,37 @@ document.addEventListener('DOMContentLoaded', () => {
         if (scrollProgress) scrollProgress.style.width = `${progress}%`;
         if (header) header.classList.toggle('scrolled', scrollY > 24);
         if (backToTop) backToTop.classList.toggle('show', scrollY > 420);
+
+        // Scroll-linked timeline progress fill
+        if (!reducedMotion && progressTimelines.length) {
+            const viewportAnchor = window.innerHeight * 0.65;
+            progressTimelines.forEach((tl) => {
+                const rect = tl.getBoundingClientRect();
+                const pct = Math.max(0, Math.min(100, ((viewportAnchor - rect.top) / rect.height) * 100));
+                tl.style.setProperty('--tp', `${pct.toFixed(1)}%`);
+            });
+        }
+
+        // Subtle Hero parallax depth on scroll
+        if (!reducedMotion && heroVisual && scrollY < window.innerHeight * 1.15 && window.innerWidth > 1024) {
+            const shift = scrollY * 0.08;
+            heroVisual.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+            heroBadges.forEach((badge, i) => {
+                const depth = (i + 1) * 0.035;
+                badge.style.translate = `0 ${(-scrollY * depth).toFixed(1)}px`;
+            });
+        }
+        scrollRaf = null;
+    }
+
+    function handleScroll() {
+        if (!scrollRaf) {
+            scrollRaf = requestAnimationFrame(updateScrollEffects);
+        }
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
+    updateScrollEffects();
 
     if (backToTop) {
         backToTop.addEventListener('click', () => {
@@ -129,7 +191,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (!entry.isIntersecting) return;
                     const id = entry.target.getAttribute('id');
                     navLinks.forEach((link) => {
-                        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+                        const isMatch = link.getAttribute('href') === `#${id}`;
+                        link.classList.toggle('active', isMatch);
+                        if (isMatch) moveNavIndicator(link);
                     });
                 });
             },
@@ -176,7 +240,6 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ----------------------------------------------------------------------
        Animated Impact Metric Counters (runs once when scrolled into view)
        ---------------------------------------------------------------------- */
-    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const impactValues = Array.from(document.querySelectorAll('.impact-value'));
     if (!reducedMotion && impactValues.length && 'IntersectionObserver' in window) {
         const counterObserver = new IntersectionObserver(
@@ -217,9 +280,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ----------------------------------------------------------------------
-       Ambient Cursor Glow & Interactive Card Spotlight (fine pointers only)
+       Floating Ambient Micro-Particles
        ---------------------------------------------------------------------- */
-    const canHover = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    const particleLayer = document.getElementById('bg-particles');
+    if (particleLayer && !reducedMotion) {
+        const count = window.innerWidth < 720 ? 10 : 18;
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < count; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'bg-particle';
+            const size = (Math.random() * 4 + 3).toFixed(1);
+            dot.style.width = `${size}px`;
+            dot.style.height = `${size}px`;
+            dot.style.left = `${(Math.random() * 96 + 2).toFixed(1)}%`;
+            dot.style.top = `${(Math.random() * 94 + 3).toFixed(1)}%`;
+            dot.style.setProperty('--dur', `${(Math.random() * 14 + 14).toFixed(1)}s`);
+            dot.style.setProperty('--delay', `${(-Math.random() * 10).toFixed(1)}s`);
+            dot.style.setProperty('--dx', `${((Math.random() - 0.5) * 70).toFixed(0)}px`);
+            dot.style.setProperty('--dy', `${((Math.random() - 0.5) * 80).toFixed(0)}px`);
+            frag.appendChild(dot);
+        }
+        particleLayer.appendChild(frag);
+    }
+
+    /* ----------------------------------------------------------------------
+       Ambient Cursor Glow, Spotlight Sheen, 3D Card Tilt & Magnetic Pull
+       ---------------------------------------------------------------------- */
     if (canHover && !reducedMotion) {
         const cursorGlow = document.getElementById('cursor-glow');
         let glowFrame = null;
@@ -255,6 +341,35 @@ document.addEventListener('DOMContentLoaded', () => {
                 card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
                 card.style.setProperty('--my', `${e.clientY - rect.top}px`);
             }, { passive: true });
+        });
+
+        // Subtle tactile 3D tilt on showcase cards
+        const tiltCards = document.querySelectorAll('.impact-card, .project-card, .cert-card');
+        tiltCards.forEach((card) => {
+            card.classList.add('tilt-card');
+            card.addEventListener('pointermove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const px = (e.clientX - rect.left) / rect.width - 0.5;
+                const py = (e.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = `perspective(900px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 5).toFixed(2)}deg) translateY(-4px)`;
+            }, { passive: true });
+            card.addEventListener('pointerleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // Subtle magnetic pull on primary buttons & social buttons
+        const magnetics = document.querySelectorAll('.magnetic, .hero-socials a');
+        magnetics.forEach((el) => {
+            el.addEventListener('pointermove', (e) => {
+                const rect = el.getBoundingClientRect();
+                const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+                const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+                el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+            }, { passive: true });
+            el.addEventListener('pointerleave', () => {
+                el.style.transform = '';
+            });
         });
     }
 
@@ -298,10 +413,18 @@ document.addEventListener('DOMContentLoaded', () => {
                     b.setAttribute('aria-selected', String(isActive));
                 });
 
+                let visibleIdx = 0;
                 items.forEach((item) => {
                     const match = filter === 'all' || item.dataset.category === filter;
                     item.classList.toggle('is-hidden', !match);
-                    if (match) item.classList.add('visible');
+                    item.classList.remove('filter-pop');
+                    if (match) {
+                        item.classList.add('visible');
+                        void item.offsetWidth;
+                        item.style.animationDelay = `${Math.min(visibleIdx * 45, 220)}ms`;
+                        item.classList.add('filter-pop');
+                        visibleIdx += 1;
+                    }
                 });
             });
         });
@@ -536,9 +659,11 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 await navigator.clipboard.writeText(text);
                 const icon = copyEmailBtn.querySelector('i');
+                copyEmailBtn.classList.add('copied');
                 if (icon) icon.className = 'bx bx-check';
                 showToast('Email copied to clipboard');
                 setTimeout(() => {
+                    copyEmailBtn.classList.remove('copied');
                     if (icon) icon.className = 'bx bx-copy';
                 }, 1800);
             } catch (e) {

@@ -32,7 +32,7 @@
         <div class="bg-orb bg-orb-1"></div>
         <div class="bg-orb bg-orb-2"></div>
         <div class="bg-orb bg-orb-3"></div>
-        <div class="bg-grid"></div>
+        <div class="bg-particles" id="bg-particles"></div>
         <div class="cursor-glow" id="cursor-glow"></div>
     </div>
 
@@ -44,6 +44,7 @@
             </a>
 
             <nav class="navbar" id="navbar" aria-label="Primary navigation">
+                <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
                 <a href="#home" class="nav-link active">Home</a>
                 <a href="#about" class="nav-link">About</a>
                 <a href="#experience" class="nav-link">Experience</a>
@@ -72,36 +73,36 @@
         <section id="home" class="hero">
             <div class="container hero-grid">
                 <div class="hero-content">
-                    <div class="status-pill reveal">
+                    <div class="status-pill hero-anim" style="--d: 0">
                         <span class="status-dot" aria-hidden="true"></span>
                         <span>Associate Product Manager @ Teradata</span>
                     </div>
 
-                    <h1 class="hero-title reveal">
+                    <h1 class="hero-title hero-anim" style="--d: 1">
                         Hi, I'm <span class="text-gradient">Rukesh Athikari</span>
                     </h1>
 
-                    <p class="hero-subtitle reveal">
+                    <p class="hero-subtitle hero-anim" style="--d: 2">
                         <span class="typed-wrapper"><span class="multiple-text">Product Manager</span></span>
                     </p>
 
-                    <p class="hero-desc reveal">
+                    <p class="hero-desc hero-anim" style="--d: 3">
                         I turn user problems and data into shipped products — blending product strategy, growth experimentation, and hands-on AI fluency to drive measurable business outcomes.
                     </p>
 
-                    <div class="hero-ctas reveal">
-                        <a href="#projects" class="btn btn-primary">
+                    <div class="hero-ctas hero-anim" style="--d: 4">
+                        <a href="#projects" class="btn btn-primary magnetic">
                             <span>Explore Work</span>
                             <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
                         </a>
                         <a href="https://drive.google.com/file/d/1wZNFpk20xWuy_Gdbpx14wr2NpHGWazDW/view?usp=sharing"
-                            target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                            target="_blank" rel="noopener noreferrer" class="btn btn-secondary magnetic">
                             <i class="bx bx-file" aria-hidden="true"></i>
                             <span>View Resume</span>
                         </a>
                     </div>
 
-                    <div class="hero-socials reveal" aria-label="Social links">
+                    <div class="hero-socials hero-anim" style="--d: 5" aria-label="Social links">
                         <a href="https://www.linkedin.com/in/rukeshathikari28/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
                             <i class="bx bxl-linkedin" aria-hidden="true"></i>
                         </a>
@@ -120,7 +121,17 @@
                     </div>
                 </div>
 
-                <div class="hero-visual reveal">
+                <div class="hero-visual">
+                    <svg class="orbital-svg" viewBox="0 0 420 420" aria-hidden="true">
+                        <circle class="orbit-ring-outer" cx="210" cy="210" r="196" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 10"/>
+                        <circle class="orbit-ring-inner" cx="210" cy="210" r="176" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 14"/>
+                        <g class="orbit-node-group">
+                            <circle cx="210" cy="14" r="5" class="orbit-dot"/>
+                        </g>
+                        <g class="orbit-node-group orbit-node-reverse">
+                            <circle cx="386" cy="210" r="4" class="orbit-dot-soft"/>
+                        </g>
+                    </svg>
                     <div class="avatar-ring">
                         <div class="avatar-frame">
                             <img src="profile/profile.jpeg" alt="Portrait of Rukesh Athikari" class="avatar-img">
@@ -134,6 +145,10 @@
                         <i class="bx bx-line-chart"></i>
                         <span>Growth &amp; CRO</span>
                     </div>
+                    <div class="floating-badge badge-side" aria-hidden="true">
+                        <i class="bx bx-bot"></i>
+                        <span>Agentic BI</span>
+                    </div>
                 </div>
             </div>
 
@@ -142,6 +157,36 @@
                 <i class="bx bx-chevron-down" aria-hidden="true"></i>
             </a>
         </section>
+
+        <!-- MARQUEE TICKER -->
+        <div class="marquee-section" aria-hidden="true">
+            <div class="marquee-track">
+                <div class="marquee-content">
+                    <span>Teradata</span><span class="marquee-sep">✦</span>
+                    <span>Tera Analyze (Wisdom AI)</span><span class="marquee-sep">✦</span>
+                    <span>Agentic BI</span><span class="marquee-sep">✦</span>
+                    <span>AWS · Azure · GCP</span><span class="marquee-sep">✦</span>
+                    <span>Wingify (VWO)</span><span class="marquee-sep">✦</span>
+                    <span>Product Strategy</span><span class="marquee-sep">✦</span>
+                    <span>Growth &amp; CRO</span><span class="marquee-sep">✦</span>
+                    <span>Okta &amp; Entra ID</span><span class="marquee-sep">✦</span>
+                    <span>Kimaru.ai</span><span class="marquee-sep">✦</span>
+                    <span>LLMs &amp; RAG</span><span class="marquee-sep">✦</span>
+                </div>
+                <div class="marquee-content">
+                    <span>Teradata</span><span class="marquee-sep">✦</span>
+                    <span>Tera Analyze (Wisdom AI)</span><span class="marquee-sep">✦</span>
+                    <span>Agentic BI</span><span class="marquee-sep">✦</span>
+                    <span>AWS · Azure · GCP</span><span class="marquee-sep">✦</span>
+                    <span>Wingify (VWO)</span><span class="marquee-sep">✦</span>
+                    <span>Product Strategy</span><span class="marquee-sep">✦</span>
+                    <span>Growth &amp; CRO</span><span class="marquee-sep">✦</span>
+                    <span>Okta &amp; Entra ID</span><span class="marquee-sep">✦</span>
+                    <span>Kimaru.ai</span><span class="marquee-sep">✦</span>
+                    <span>LLMs &amp; RAG</span><span class="marquee-sep">✦</span>
+                </div>
+            </div>
+        </div>
 
         <!-- ABOUT SECTION -->
         <section id="about" class="section">
@@ -205,7 +250,8 @@
                     <p class="section-desc">Driving product growth, 0-to-1 MVP execution, and cross-functional AI delivery.</p>
                 </div>
 
-                <div class="timeline">
+                <div class="timeline" data-progress-timeline>
+                    <span class="timeline-progress-line" aria-hidden="true"></span>
                     <!-- Teradata -->
                     <article class="timeline-card reveal">
                         <div class="timeline-marker" aria-hidden="true"></div>
@@ -747,7 +793,8 @@
                     <h2 class="section-title">My <span class="text-gradient">Education</span></h2>
                 </div>
 
-                <div class="edu-timeline">
+                <div class="edu-timeline" data-progress-timeline>
+                    <span class="timeline-progress-line" aria-hidden="true"></span>
                     <article class="edu-card reveal">
                         <div class="edu-dot" aria-hidden="true"></div>
                         <div class="edu-content">
