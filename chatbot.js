@@ -41,10 +41,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* Rotating Creative Teaser Prompts Above "Ask Rukki" Launcher */
     const TEASER_PROMPTS = [
-        'Ask me about Teradata ✨',
+        "Hiring for a PM role? Let's chat",
         'Why hire Rukesh for AI PM?',
-        'See my AI & RAG projects →',
-        'Need a quick resume summary?',
+        'See my Growth & CRO results',
     ];
     let teaserIdx = 0;
     let teaserTimer = null;
