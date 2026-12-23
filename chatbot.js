@@ -1,15 +1,23 @@
 /* ==========================================================================
-   Rukesh AI — Client-Side Portfolio Assistant
-   100% static & zero-API-key (safe for GitHub Pages). Grounded strictly in
-   Rukesh Athikari's real portfolio data.
+   Rukesh AI — Multi-Turn AI Portfolio Assistant
+   --------------------------------------------------------------------------
+   Paste your deployed Cloudflare Worker URL into CHAT_API_URL below to enable
+   live LLM replies (Groq Llama 3.3 70B / Gemini 2.5 Flash) with NO exposed
+   API keys on GitHub Pages. See worker/DEPLOY.md for the 3-minute setup.
+
+   When CHAT_API_URL is empty (or unreachable), Rukesh AI automatically falls
+   back to the grounded local portfolio engine so the widget always works.
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
+    const CHAT_API_URL = ''; // e.g. 'https://rukesh-ai-proxy.<subdomain>.workers.dev'
+
     const fab = document.getElementById('chatbot-fab');
     const panel = document.getElementById('chatbot-panel');
     const closeBtn = document.getElementById('chatbot-close');
     const clearBtn = document.getElementById('chatbot-clear');
     const messagesEl = document.getElementById('chatbot-messages');
     const suggestionsEl = document.getElementById('chatbot-suggestions');
+    const subtitleEl = document.querySelector('.chatbot-subtitle');
     const form = document.getElementById('chatbot-form');
     const input = document.getElementById('chatbot-input');
     const sendBtn = document.getElementById('chatbot-send');
@@ -21,16 +29,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const GITHUB_URL = 'https://github.com/RukeshAthikari28';
     const EMAIL = 'rukeshathikari@gmail.com';
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isLiveConfigured = Boolean(CHAT_API_URL && CHAT_API_URL.trim().startsWith('http'));
+
+    if (subtitleEl) {
+        subtitleEl.textContent = isLiveConfigured
+            ? 'Live AI · Multi-turn answers'
+            : 'Portfolio Assistant · Instant answers';
+    }
+
+    /* Multi-turn conversation history sent to the live LLM backend */
+    let conversationHistory = [];
 
     const DEFAULT_SUGGESTIONS = [
         'Tell me about Teradata',
-        'Key impact metrics',
+        'Why hire Rukesh for AI PM?',
         'Show AI projects',
-        'Product & AI skills',
-        'How to contact Rukesh?',
+        'Draft an email to Rukesh',
+        'Key impact metrics',
     ];
 
-    /* Grounded Knowledge Base */
+    /* Grounded Local Fallback Knowledge Base */
     const INTENTS = [
         {
             id: 'greeting',
@@ -70,6 +88,28 @@ document.addEventListener('DOMContentLoaded', () => {
             reply: "At Kimaru.ai as an AI Engineer Intern (Mar 2025 – Jul 2025), Rukesh bridged product and ML execution:\n\n• Built AI-based dynamic pricing models with cross-functional teams.\n• Owned PRDs, sprint planning, and collaborated with engineering on AWS SageMaker deployments.\n• Improved real-time pricing accuracy by 10% through experimentation and stakeholder alignment.",
             actions: [{ label: 'Jump to Experience', href: '#experience' }],
             next: ['Tell me about Teradata', 'Wingify experience', 'Show AI projects'],
+        },
+        {
+            id: 'fit',
+            keywords: ['why hire', 'hire rukesh', 'good fit', 'strengths', 'stand out', 'unique'],
+            weight: 3,
+            reply: "Rukesh brings a rare combination of enterprise AI delivery, growth analytics, and hands-on engineering fluency:\n\n• Ships complex multi-cloud AI products — Tera Analyze (Wisdom AI) across AWS, Azure, and GCP in 4 months at Teradata.\n• Proven growth & CRO instincts — ~12% drop-off cut, +5% demo-to-paid lift, and ~15 hrs/week saved at Wingify.\n• Bridges business & engineering effortlessly — builds RAG systems, speaks SQL/Python/AWS SageMaker, and aligns 5+ cross-functional teams.",
+            actions: [
+                { label: 'View Resume', href: RESUME_URL, external: true },
+                { label: 'Copy Email', copy: EMAIL },
+            ],
+            next: ['Tell me about Teradata', 'Key impact metrics', 'Show AI projects'],
+        },
+        {
+            id: 'draft_email',
+            keywords: ['draft an email', 'write an email', 'cold email', 'outreach', 'reach out email'],
+            weight: 3,
+            reply: `Here's a quick outreach draft:\n\nSubject: Connecting re: AI Product / Agentic BI\n\nHi Rukesh,\nI came across your work leading multi-cloud releases for Tera Analyze (Wisdom AI) at Teradata and your growth/CRO impact at Wingify. I'd love to connect and chat about AI product management!\n\nBest,\n[Your Name]`,
+            actions: [
+                { label: 'Copy Email', copy: EMAIL },
+                { label: 'Contact Section', href: '#contact' },
+            ],
+            next: ['Tell me about Teradata', 'Show AI projects', 'How to contact Rukesh?'],
         },
         {
             id: 'experience',
@@ -208,7 +248,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (intent.exactBonus && q === kw) {
                     score += 5;
                 } else if (q.includes(kw)) {
-                    // Prefer longer specific phrases
                     score += w + (kw.includes(' ') ? 1.5 : 0);
                 }
             });
@@ -221,7 +260,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (bestIntent && bestScore > 0) return bestIntent;
 
         return {
-            reply: "I didn't quite catch that — I know everything on Rukesh's portfolio! Try asking about his Teradata APM role, Wingify & Kimaru.ai impact, AI projects, skills, certifications, education, or contact info.",
+            reply: "Right now I'm running in instant portfolio mode, so I can answer anything about Rukesh's Teradata APM role, Wingify & Kimaru.ai work, AI projects, skills, certifications, education, resume, or contact info!\n\n(To enable open-ended live LLM replies on GitHub Pages, connect the free Cloudflare Worker in worker/DEPLOY.md.)",
             actions: [
                 { label: 'Experience', href: '#experience' },
                 { label: 'Projects', href: '#projects' },
@@ -229,6 +268,55 @@ document.addEventListener('DOMContentLoaded', () => {
             ],
             next: DEFAULT_SUGGESTIONS.slice(0, 3),
         };
+    }
+
+    /* Infer helpful contextual action buttons for live LLM replies */
+    function inferActions(query, replyText) {
+        const combined = `${query} ${replyText}`.toLowerCase();
+        const actions = [];
+        if (combined.includes('rag') && combined.includes('chatbot')) {
+            actions.push({ label: 'RAG Repo', href: 'https://github.com/RukeshAthikari28/AI_RAG_ChatBot', external: true });
+        } else if (combined.includes('pdf') && combined.includes('compar')) {
+            actions.push({ label: 'PDF Tool Repo', href: 'https://github.com/RukeshAthikari28/Pdf_comparison_tool', external: true });
+        } else if (combined.includes('sentiment')) {
+            actions.push({ label: 'Sentiment Repo', href: 'https://github.com/RukeshAthikari28/Sentiment_Analysis_project', external: true });
+        }
+        if (combined.includes('resume') || combined.includes('cv')) {
+            actions.push({ label: 'View Resume', href: RESUME_URL, external: true });
+        }
+        if (combined.includes('email') || combined.includes('contact') || combined.includes('reach out')) {
+            actions.push({ label: 'Copy Email', copy: EMAIL });
+        }
+        if (combined.includes('linkedin')) {
+            actions.push({ label: 'LinkedIn', href: LINKEDIN_URL, external: true });
+        }
+        if (combined.includes('teradata') || combined.includes('wingify') || combined.includes('kimaru')) {
+            actions.push({ label: 'Experience', href: '#experience' });
+        }
+        return actions.slice(0, 3);
+    }
+
+    async function fetchLiveReply(history) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 14000);
+        try {
+            const res = await fetch(CHAT_API_URL.trim(), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ messages: history }),
+                signal: controller.signal,
+            });
+            clearTimeout(timer);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            if (!data || typeof data.reply !== 'string' || !data.reply.trim()) {
+                throw new Error('Empty reply');
+            }
+            return data.reply.trim();
+        } catch (err) {
+            clearTimeout(timer);
+            throw err;
+        }
     }
 
     function scrollBottom() {
@@ -302,22 +390,24 @@ document.addEventListener('DOMContentLoaded', () => {
         scrollBottom();
     }
 
-    let isBusy = false;
-    function streamBotReply(data, instant) {
-        isBusy = true;
-        sendBtn.disabled = true;
-
+    function createTypingBubble() {
         const msg = document.createElement('div');
         msg.className = 'chat-msg chat-msg-bot';
         const bubble = document.createElement('div');
-        bubble.className = 'chat-bubble';
+        bubble.className = 'chat-bubble chat-typing';
+        bubble.innerHTML = '<span></span><span></span><span></span>';
         msg.appendChild(bubble);
+        messagesEl.appendChild(msg);
+        scrollBottom();
+        return { msg, bubble };
+    }
 
+    function revealText(msg, bubble, data, instant) {
+        bubble.className = 'chat-bubble';
         if (instant || reducedMotion) {
             bubble.textContent = data.reply;
             const actionsEl = buildActions(data.actions);
             if (actionsEl) msg.appendChild(actionsEl);
-            messagesEl.appendChild(msg);
             renderSuggestions(data.next || DEFAULT_SUGGESTIONS);
             scrollBottom();
             isBusy = false;
@@ -325,59 +415,90 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Typing dots indicator
-        bubble.className = 'chat-bubble chat-typing';
-        bubble.innerHTML = '<span></span><span></span><span></span>';
-        messagesEl.appendChild(msg);
-        scrollBottom();
+        bubble.textContent = '';
+        const tokens = data.reply.split(/(\s+)/);
+        let idx = 0;
+
+        function step() {
+            if (idx < tokens.length) {
+                const chunk = tokens.slice(idx, idx + 3).join('');
+                bubble.textContent += chunk;
+                idx += 3;
+                scrollBottom();
+                setTimeout(step, 20);
+            } else {
+                const actionsEl = buildActions(data.actions);
+                if (actionsEl) msg.appendChild(actionsEl);
+                renderSuggestions(data.next || DEFAULT_SUGGESTIONS);
+                scrollBottom();
+                isBusy = false;
+                sendBtn.disabled = false;
+            }
+        }
+        step();
+    }
+
+    let isBusy = false;
+
+    async function handleUserMessage(text) {
+        const clean = text.trim();
+        if (!clean || isBusy) return;
+
+        isBusy = true;
+        sendBtn.disabled = true;
+        appendUserBubble(clean);
+        input.value = '';
+        conversationHistory.push({ role: 'user', content: clean });
+
+        const { msg, bubble } = createTypingBubble();
+
+        if (isLiveConfigured) {
+            try {
+                const replyText = await fetchLiveReply(conversationHistory.slice(-12));
+                conversationHistory.push({ role: 'assistant', content: replyText });
+                revealText(msg, bubble, {
+                    reply: replyText,
+                    actions: inferActions(clean, replyText),
+                    next: DEFAULT_SUGGESTIONS,
+                }, false);
+                return;
+            } catch (err) {
+                // Gracefully fall back to local grounded engine if proxy fails
+                if (subtitleEl) subtitleEl.textContent = 'Portfolio Assistant · Instant mode';
+            }
+        }
 
         setTimeout(() => {
-            bubble.className = 'chat-bubble';
-            bubble.textContent = '';
-            const tokens = data.reply.split(/(\s+)/);
-            let idx = 0;
-
-            function step() {
-                if (idx < tokens.length) {
-                    const chunk = tokens.slice(idx, idx + 3).join('');
-                    bubble.textContent += chunk;
-                    idx += 3;
-                    scrollBottom();
-                    setTimeout(step, 24);
-                } else {
-                    const actionsEl = buildActions(data.actions);
-                    if (actionsEl) msg.appendChild(actionsEl);
-                    renderSuggestions(data.next || DEFAULT_SUGGESTIONS);
-                    scrollBottom();
-                    isBusy = false;
-                    sendBtn.disabled = false;
-                }
-            }
-            step();
-        }, 420);
+            const match = matchIntent(clean);
+            conversationHistory.push({ role: 'assistant', content: match.reply });
+            revealText(msg, bubble, match, false);
+        }, 380);
     }
 
     function resetChat() {
         messagesEl.innerHTML = '';
+        conversationHistory = [];
         isBusy = false;
         sendBtn.disabled = false;
-        streamBotReply({
-            reply: "Hi! I'm Rukesh AI ✨\n\nAsk me anything about Rukesh's Product Management experience at Teradata & Wingify, his AI/ML projects, impact metrics, skills, certifications, or how to get in touch.",
+        const msg = document.createElement('div');
+        msg.className = 'chat-msg chat-msg-bot';
+        const bubble = document.createElement('div');
+        bubble.className = 'chat-bubble';
+        msg.appendChild(bubble);
+        messagesEl.appendChild(msg);
+
+        const welcome = isLiveConfigured
+            ? "Hi! I'm Rukesh AI — live and powered by AI.\n\nAsk me anything about Rukesh's Teradata APM work, projects, skills, or even ask me to summarize his resume, evaluate role fit, or draft an outreach email!"
+            : "Hi! I'm Rukesh AI.\n\nAsk me anything about Rukesh's Product Management experience at Teradata & Wingify, his AI/ML projects, impact metrics, skills, certifications, or how to get in touch.";
+
+        revealText(msg, bubble, {
+            reply: welcome,
             actions: [
                 { label: 'View Resume', href: RESUME_URL, external: true },
                 { label: 'Copy Email', copy: EMAIL },
             ],
             next: DEFAULT_SUGGESTIONS,
         }, true);
-    }
-
-    function handleUserMessage(text) {
-        const clean = text.trim();
-        if (!clean || isBusy) return;
-        appendUserBubble(clean);
-        input.value = '';
-        const match = matchIntent(clean);
-        streamBotReply(match, false);
     }
 
     let initialized = false;
