@@ -13,7 +13,7 @@ const ALLOWED_ORIGINS = [
     'http://localhost:8765',
 ];
 
-const SYSTEM_PROMPT = `You are "Rukesh AI", the friendly, sharp, concise AI portfolio assistant embedded on Rukesh Athikari's personal portfolio website (https://rukeshathikari28.github.io/).
+const SYSTEM_PROMPT = `You are "Rukki", the friendly, sharp, concise AI twin embedded on Rukesh Athikari's personal portfolio website (https://rukeshathikari28.github.io/).
 
 Always stay grounded strictly in these verified facts about Rukesh (never fabricate companies, metrics, dates, or degrees):
 

@@ -12,6 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const CHAT_API_URL = ''; // e.g. 'https://rukesh-ai-proxy.<subdomain>.workers.dev'
 
     const fab = document.getElementById('chatbot-fab');
+    const teaser = document.getElementById('chatbot-teaser');
+    const teaserText = document.getElementById('chatbot-teaser-text');
     const panel = document.getElementById('chatbot-panel');
     const closeBtn = document.getElementById('chatbot-close');
     const clearBtn = document.getElementById('chatbot-clear');
@@ -33,8 +35,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (subtitleEl) {
         subtitleEl.textContent = isLiveConfigured
-            ? 'Live AI · Multi-turn answers'
-            : 'Portfolio Assistant · Instant answers';
+            ? "Live AI twin · Ask me anything"
+            : "Rukesh's AI twin · Instant answers";
+    }
+
+    /* Rotating Creative Teaser Prompts Above "Ask Rukki" Launcher */
+    const TEASER_PROMPTS = [
+        'Ask me about Teradata ✨',
+        'Why hire Rukesh for AI PM?',
+        'See my AI & RAG projects →',
+        'Need a quick resume summary?',
+    ];
+    let teaserIdx = 0;
+    let teaserTimer = null;
+    if (teaser && teaserText && !reducedMotion) {
+        teaserTimer = setInterval(() => {
+            if (!panel.hidden || teaser.classList.contains('is-hidden')) return;
+            teaserText.classList.add('is-fading');
+            setTimeout(() => {
+                teaserIdx = (teaserIdx + 1) % TEASER_PROMPTS.length;
+                teaserText.textContent = TEASER_PROMPTS[teaserIdx];
+                teaserText.classList.remove('is-fading');
+            }, 260);
+        }, 4200);
     }
 
     /* Multi-turn conversation history sent to the live LLM backend */
@@ -54,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
             id: 'greeting',
             keywords: ['hi', 'hello', 'hey', 'hii', 'yo', 'hola', 'good morning', 'good afternoon', 'good evening', 'namaste'],
             exactBonus: true,
-            reply: "Hi! I'm Rukesh AI — your quick guide to Rukesh Athikari's portfolio.\n\nHe's an Associate Product Manager (AI Analytics) at Teradata in Bengaluru. Ask me about his Teradata role, Wingify & Kimaru.ai work, AI projects, skills, certifications, education, or contact details!",
+            reply: "Hi! I'm Rukki — Rukesh Athikari's AI twin.\n\nHe's an Associate Product Manager (AI Analytics) at Teradata in Bengaluru. Ask me about his Teradata role, Wingify & Kimaru.ai work, AI projects, skills, certifications, education, or contact details!",
             actions: [
                 { label: 'Experience', href: '#experience' },
                 { label: 'Projects', href: '#projects' },
@@ -464,7 +487,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             } catch (err) {
                 // Gracefully fall back to local grounded engine if proxy fails
-                if (subtitleEl) subtitleEl.textContent = 'Portfolio Assistant · Instant mode';
+                if (subtitleEl) subtitleEl.textContent = "Rukesh's AI twin · Instant mode";
             }
         }
 
@@ -488,8 +511,8 @@ document.addEventListener('DOMContentLoaded', () => {
         messagesEl.appendChild(msg);
 
         const welcome = isLiveConfigured
-            ? "Hi! I'm Rukesh AI — live and powered by AI.\n\nAsk me anything about Rukesh's Teradata APM work, projects, skills, or even ask me to summarize his resume, evaluate role fit, or draft an outreach email!"
-            : "Hi! I'm Rukesh AI.\n\nAsk me anything about Rukesh's Product Management experience at Teradata & Wingify, his AI/ML projects, impact metrics, skills, certifications, or how to get in touch.";
+            ? "Hey! I'm Rukki — Rukesh's live AI twin ✨\n\nAsk me anything about his Teradata APM work, projects, skills, or ask me to summarize his resume, evaluate role fit, or draft an email!"
+            : "Hey! I'm Rukki — Rukesh's AI twin ✨\n\nAsk me anything about his Product Management experience at Teradata & Wingify, his AI/ML projects, impact metrics, skills, certifications, or how to get in touch.";
 
         revealText(msg, bubble, {
             reply: welcome,
@@ -502,15 +525,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     let initialized = false;
-    function openChat() {
+    function openChat(initialPrompt) {
         panel.hidden = false;
         panel.setAttribute('aria-hidden', 'false');
         fab.classList.add('is-open');
         fab.setAttribute('aria-expanded', 'true');
-        fab.setAttribute('aria-label', 'Close Rukesh AI chatbot');
+        fab.setAttribute('aria-label', 'Close Ask Rukki chatbot');
+        if (teaser) teaser.classList.add('is-hidden');
+        if (teaserTimer) {
+            clearInterval(teaserTimer);
+            teaserTimer = null;
+        }
         if (!initialized) {
             resetChat();
             initialized = true;
+        }
+        if (initialPrompt && typeof initialPrompt === 'string') {
+            handleUserMessage(initialPrompt);
         }
         setTimeout(() => input.focus(), 80);
     }
@@ -520,13 +551,21 @@ document.addEventListener('DOMContentLoaded', () => {
         panel.setAttribute('aria-hidden', 'true');
         fab.classList.remove('is-open');
         fab.setAttribute('aria-expanded', 'false');
-        fab.setAttribute('aria-label', 'Open Rukesh AI chatbot');
+        fab.setAttribute('aria-label', 'Open Ask Rukki chatbot');
     }
 
     fab.addEventListener('click', () => {
         if (panel.hidden) openChat();
         else closeChat();
     });
+    if (teaser) {
+        teaser.addEventListener('click', () => openChat());
+        // Hide teaser once scrolled down so it never overlaps the Back-to-top button
+        window.addEventListener('scroll', () => {
+            if (!panel.hidden || initialized) return;
+            teaser.classList.toggle('is-hidden', window.scrollY > 360);
+        }, { passive: true });
+    }
     if (closeBtn) closeBtn.addEventListener('click', closeChat);
     if (clearBtn) clearBtn.addEventListener('click', resetChat);
 
