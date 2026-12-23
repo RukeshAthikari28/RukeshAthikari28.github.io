@@ -971,11 +971,56 @@
         </div>
     </div>
 
+    <!-- AI PORTFOLIO CHATBOT -->
+    <div class="chatbot-wrapper" id="chatbot-wrapper">
+        <div class="chatbot-panel" id="chatbot-panel" role="dialog" aria-label="Rukesh AI Portfolio Assistant" aria-hidden="true" hidden>
+            <div class="chatbot-header">
+                <div class="chatbot-header-info">
+                    <div class="chatbot-avatar" aria-hidden="true">
+                        <i class="bx bx-bot"></i>
+                        <span class="chatbot-online-dot"></span>
+                    </div>
+                    <div>
+                        <h3 class="chatbot-title">Rukesh AI</h3>
+                        <p class="chatbot-subtitle">Portfolio Assistant · Instant answers</p>
+                    </div>
+                </div>
+                <div class="chatbot-header-actions">
+                    <button type="button" class="chatbot-icon-btn" id="chatbot-clear" aria-label="Reset conversation" title="Reset chat">
+                        <i class="bx bx-refresh" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="chatbot-icon-btn" id="chatbot-close" aria-label="Close chat" title="Close">
+                        <i class="bx bx-x" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="chatbot-messages" id="chatbot-messages" role="log" aria-live="polite"></div>
+
+            <div class="chatbot-suggestions" id="chatbot-suggestions" aria-label="Suggested questions"></div>
+
+            <form class="chatbot-input-row" id="chatbot-form" autocomplete="off">
+                <input type="text" id="chatbot-input" placeholder="Ask about Teradata, projects, skills..." aria-label="Ask Rukesh AI a question" maxlength="240">
+                <button type="submit" class="chatbot-send" id="chatbot-send" aria-label="Send message">
+                    <i class="bx bx-send" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+
+        <button type="button" class="chatbot-fab" id="chatbot-fab" aria-label="Open Rukesh AI chatbot" aria-expanded="false" aria-controls="chatbot-panel">
+            <span class="chatbot-fab-pulse" aria-hidden="true"></span>
+            <i class="bx bx-message-square-dots chatbot-fab-icon-open" aria-hidden="true"></i>
+            <i class="bx bx-x chatbot-fab-icon-close" aria-hidden="true"></i>
+            <span class="chatbot-fab-label" id="chatbot-fab-label">Ask AI</span>
+        </button>
+    </div>
+
     <!-- TOAST -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
     <script src="script.js"></script>
+    <script src="chatbot.js"></script>
 </body>
 
 </html>
