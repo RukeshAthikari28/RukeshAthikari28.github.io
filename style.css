@@ -2024,16 +2024,17 @@ body.has-pointer .cursor-glow {
     border-radius: var(--radius-lg);
 }
 
-/* Reveal Animations */
+/* Reveal Animations — 3D Perspective Entrance */
 .reveal {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: perspective(1000px) rotateX(8deg) translate3d(0, 28px, -24px);
+    transform-origin: center top;
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: perspective(1000px) rotateX(0deg) translate3d(0, 0, 0);
 }
 
 /* ==========================================================================
@@ -3331,9 +3332,135 @@ body.has-pointer .cursor-glow {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .scooty-road {
+    .scooty-road,
+    .scene-3d,
+    .card-3d-glare {
         display: none;
     }
+}
+
+/* ==========================================================================
+   Full 3D Animated Portfolio Layer (WebGL Canvas, Z-Depth Stage & Glare)
+   ========================================================================== */
+.scene-3d {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bg-orb {
+    z-index: -1;
+}
+
+.bg-particles {
+    z-index: 1;
+}
+
+/* 3D Hero Stage with real layered Z-space separation */
+.hero-grid {
+    perspective: 1200px;
+}
+
+.hero-visual {
+    --hrx: 0deg;
+    --hry: 0deg;
+    transform-style: preserve-3d;
+    transform: perspective(1200px) rotateX(var(--hrx)) rotateY(var(--hry));
+    transition: transform 0.16s ease-out;
+}
+
+.orbital-svg {
+    transform: translateZ(-28px);
+}
+
+.avatar-ring {
+    transform: translateZ(14px);
+    transform-style: preserve-3d;
+}
+
+.avatar-frame {
+    transform: translateZ(8px);
+}
+
+.badge-top {
+    transform: translateZ(52px);
+}
+
+.badge-side {
+    transform: translateZ(64px);
+}
+
+.badge-bottom {
+    transform: translateZ(46px);
+}
+
+/* Enhanced Tactile 3D Cards + Specular Glare Sheen */
+.card-3d {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color var(--transition), box-shadow var(--transition);
+    will-change: transform;
+}
+
+.card-3d.is-tilting {
+    transition: transform 0.08s linear, border-color var(--transition), box-shadow var(--transition);
+    box-shadow: var(--shadow-hover);
+}
+
+.card-3d-glare {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    background: radial-gradient(
+        260px circle at var(--gx, 50%) var(--gy, 50%),
+        rgba(255, 255, 255, 0.38) 0%,
+        rgba(2, 132, 199, 0.08) 42%,
+        transparent 70%
+    );
+    transition: opacity 0.3s ease;
+    mix-blend-mode: soft-light;
+}
+
+[data-theme="dark"] .card-3d-glare {
+    background: radial-gradient(
+        260px circle at var(--gx, 50%) var(--gy, 50%),
+        rgba(56, 189, 248, 0.22) 0%,
+        rgba(255, 255, 255, 0.06) 42%,
+        transparent 70%
+    );
+    mix-blend-mode: screen;
+}
+
+.card-3d.is-tilting .card-3d-glare {
+    opacity: 1;
+}
+
+/* Keep inner icons & titles gently popped on hover */
+.impact-card .impact-value,
+.skill-card .skill-icon-badge,
+.project-card .project-title {
+    transform: translateZ(14px);
+}
+
+.timeline-card.card-3d {
+    overflow: visible;
+}
+
+.timeline-card.card-3d .card-3d-glare {
+    border-radius: var(--radius-lg);
+}
+
+/* Subtle 3D press depth on interactive pills & buttons */
+.btn-primary:active,
+.filter-btn:active,
+.chatbot-fab:active {
+    transform: translateY(1px) scale(0.98) !important;
 }
 
 /* Reduced Motion */

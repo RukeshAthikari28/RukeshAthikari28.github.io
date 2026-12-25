@@ -343,21 +343,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }, { passive: true });
         });
 
-        // Subtle tactile 3D tilt on showcase cards
-        const tiltCards = document.querySelectorAll('.impact-card, .project-card, .cert-card');
-        tiltCards.forEach((card) => {
-            card.classList.add('tilt-card');
-            card.addEventListener('pointermove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const px = (e.clientX - rect.left) / rect.width - 0.5;
-                const py = (e.clientY - rect.top) / rect.height - 0.5;
-                card.style.transform = `perspective(900px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 5).toFixed(2)}deg) translateY(-4px)`;
-            }, { passive: true });
-            card.addEventListener('pointerleave', () => {
-                card.style.transform = '';
-            });
-        });
-
         // Subtle magnetic pull on primary buttons & social buttons
         const magnetics = document.querySelectorAll('.magnetic, .hero-socials a');
         magnetics.forEach((el) => {
