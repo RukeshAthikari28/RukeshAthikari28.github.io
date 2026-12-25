@@ -42,9 +42,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const isDark = html.getAttribute('data-theme') === 'dark';
                 return {
                     isDark,
-                    primary: isDark ? 0x38bdf8 : 0x0284c7,
-                    secondary: isDark ? 0x22d3ee : 0x06b6d4,
-                    deep: isDark ? 0x0284c7 : 0x0369a1,
+                    primary: isDark ? 0xfb7185 : 0xe11d48,
+                    secondary: isDark ? 0xfda4af : 0xf43f5e,
+                    deep: isDark ? 0xe11d48 : 0xbe123c,
                     wireOpacity: isDark ? 0.28 : 0.16,
                     ringOpacity: isDark ? 0.24 : 0.15,
                     particleOpacity: isDark ? 0.65 : 0.36,
