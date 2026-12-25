@@ -8,35 +8,11 @@
    - Respects prefers-reduced-motion completely
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
-    const body = document.body;
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    /* ----------------------------------------------------------------------
-       1. Fast Cinematic Opening Title-Card Curtain
-       ---------------------------------------------------------------------- */
-    const curtain = document.getElementById('cinema-curtain');
-    if (curtain) {
-        if (reducedMotion) {
-            curtain.remove();
-        } else {
-            const bar = curtain.querySelector('.curtain-progress-bar');
-            requestAnimationFrame(() => {
-                if (bar) bar.style.width = '100%';
-            });
-            setTimeout(() => {
-                curtain.classList.add('is-opening');
-                body.classList.add('curtain-done');
-            }, 620);
-            setTimeout(() => {
-                curtain.remove();
-            }, 1350);
-        }
-    }
-
     if (reducedMotion) return;
 
     /* ----------------------------------------------------------------------
-       2. Scroll-Velocity Inertia (Smooth DaVinci-Timeline Feel)
+       1. Scroll-Velocity Inertia (Smooth DaVinci-Timeline Feel)
           & Live Showreel Timecode HUD (`00:00 / 01:00`)
        ---------------------------------------------------------------------- */
     const timecodeEl = document.getElementById('cinema-timecode');

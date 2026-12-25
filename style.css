@@ -3444,75 +3444,7 @@ button {
    Cinema Motion Layer — Showreel Curtain, Grain, Cursor & Kinetic Wipes
    ========================================================================== */
 
-/* 1. Fast Opening Title-Card Curtain */
-.cinema-curtain {
-    position: fixed;
-    inset: 0;
-    z-index: 3000;
-    background: var(--bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    clip-path: inset(0 0 0 0);
-    transition: clip-path 0.72s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.45s ease 0.3s;
-}
-
-.cinema-curtain.is-opening {
-    clip-path: inset(0 0 100% 0);
-    pointer-events: none;
-}
-
-.curtain-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    text-align: center;
-    animation: curtainLogoIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes curtainLogoIn {
-    from { opacity: 0; transform: translateY(16px) scale(0.96); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.curtain-brand {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 5vw, 3.2rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: var(--text);
-}
-
-.curtain-brand span {
-    color: var(--accent);
-}
-
-.curtain-sub {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--text-soft);
-}
-
-.curtain-progress {
-    margin-top: 8px;
-    width: 180px;
-    height: 2px;
-    border-radius: var(--radius-pill);
-    background: var(--border);
-    overflow: hidden;
-}
-
-.curtain-progress-bar {
-    height: 100%;
-    width: 0%;
-    background: var(--gradient);
-    transition: width 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* 2. Whisper-Soft Editorial Film Grain Overlay */
+/* 1. Whisper-Soft Editorial Film Grain Overlay */
 .cinema-grain {
     position: fixed;
     inset: 0;
@@ -3599,7 +3531,6 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .cinema-curtain,
     .cinema-grain,
     .cinema-timecode {
         display: none !important;
