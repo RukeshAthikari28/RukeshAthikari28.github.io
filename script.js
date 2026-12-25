@@ -304,33 +304,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ----------------------------------------------------------------------
-       Ambient Cursor Glow, Spotlight Sheen, 3D Card Tilt & Magnetic Pull
+       Card Spotlight Sheen & Magnetic Pull (fine pointers only)
        ---------------------------------------------------------------------- */
     if (canHover && !reducedMotion) {
-        const cursorGlow = document.getElementById('cursor-glow');
-        let glowFrame = null;
-        let lastX = 0;
-        let lastY = 0;
-
-        document.addEventListener('pointermove', (e) => {
-            lastX = e.clientX;
-            lastY = e.clientY;
-            if (!body.classList.contains('has-pointer')) {
-                body.classList.add('has-pointer');
-            }
-            if (cursorGlow && !glowFrame) {
-                glowFrame = requestAnimationFrame(() => {
-                    cursorGlow.style.left = `${lastX}px`;
-                    cursorGlow.style.top = `${lastY}px`;
-                    glowFrame = null;
-                });
-            }
-        }, { passive: true });
-
-        document.addEventListener('pointerleave', () => {
-            body.classList.remove('has-pointer');
-        });
-
         const spotlightTargets = document.querySelectorAll(
             '.impact-card, .timeline-card, .skill-card, .project-card, .cert-card, .edu-card, .contact-card, .about-card, .contact-form'
         );

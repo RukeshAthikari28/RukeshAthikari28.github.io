@@ -10,7 +10,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     const body = document.body;
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const canHover = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
 
     /* ----------------------------------------------------------------------
        1. Fast Cinematic Opening Title-Card Curtain
@@ -37,78 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (reducedMotion) return;
 
     /* ----------------------------------------------------------------------
-       2. Custom Magnetic Director's Viewfinder Cursor (desktop fine pointers)
-       ---------------------------------------------------------------------- */
-    if (canHover) {
-        const cursorDot = document.getElementById('cinema-cursor-dot');
-        const cursorRing = document.getElementById('cinema-cursor-ring');
-        const cursorLabel = document.getElementById('cinema-cursor-label');
-
-        if (cursorDot && cursorRing) {
-            let mx = -100;
-            let my = -100;
-            let rx = -100;
-            let ry = -100;
-            let active = false;
-
-            window.addEventListener('pointermove', (e) => {
-                mx = e.clientX;
-                my = e.clientY;
-                if (!active) {
-                    active = true;
-                    rx = mx;
-                    ry = my;
-                    body.classList.add('cinema-cursor-active');
-                }
-                cursorDot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-            }, { passive: true });
-
-            document.addEventListener('pointerleave', () => {
-                body.classList.remove('cinema-cursor-active');
-                active = false;
-            });
-
-            function loopCursor() {
-                rx += (mx - rx) * 0.14;
-                ry += (my - ry) * 0.14;
-                cursorRing.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
-                requestAnimationFrame(loopCursor);
-            }
-            requestAnimationFrame(loopCursor);
-
-            // Context-aware cursor morphing labels
-            const interactiveSelectors = [
-                { sel: '.project-card .project-media, .open-project-modal', label: 'VIEW' },
-                { sel: '.cert-card', label: 'ZOOM' },
-                { sel: '#chatbot-fab, #chatbot-teaser', label: 'CHAT' },
-                { sel: 'a, button, .filter-btn, .skill-chip', label: '' },
-            ];
-
-            document.addEventListener('pointerover', (e) => {
-                let matched = null;
-                for (const item of interactiveSelectors) {
-                    if (e.target.closest(item.sel)) {
-                        matched = item;
-                        break;
-                    }
-                }
-                if (matched) {
-                    cursorRing.classList.add('is-hover');
-                    if (matched.label && cursorLabel) {
-                        cursorLabel.textContent = matched.label;
-                        cursorRing.classList.add('has-label');
-                    } else {
-                        cursorRing.classList.remove('has-label');
-                    }
-                } else {
-                    cursorRing.classList.remove('is-hover', 'has-label');
-                }
-            }, { passive: true });
-        }
-    }
-
-    /* ----------------------------------------------------------------------
-       3. Scroll-Velocity Inertia (Smooth DaVinci-Timeline Feel)
+       2. Scroll-Velocity Inertia (Smooth DaVinci-Timeline Feel)
           & Live Showreel Timecode HUD (`00:00 / 01:00`)
        ---------------------------------------------------------------------- */
     const timecodeEl = document.getElementById('cinema-timecode');

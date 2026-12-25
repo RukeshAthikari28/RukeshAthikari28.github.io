@@ -229,29 +229,6 @@ button {
     100% { transform: translate(-36px, -44px) scale(1.1); }
 }
 
-.cursor-glow {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 520px;
-    height: 520px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(225, 29, 72, 0.14) 0%, rgba(251, 113, 133, 0.06) 35%, transparent 68%);
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    opacity: 0;
-    transition: opacity 0.45s ease;
-    will-change: left, top, opacity;
-}
-
-[data-theme="light"] .cursor-glow {
-    background: radial-gradient(circle, rgba(225, 29, 72, 0.06) 0%, rgba(251, 113, 133, 0.028) 40%, transparent 68%);
-}
-
-body.has-pointer .cursor-glow {
-    opacity: 1;
-}
-
 /* Layout Helpers */
 .container {
     width: 100%;
@@ -3549,81 +3526,7 @@ body.has-pointer .cursor-glow {
     opacity: 0.04;
 }
 
-/* 3. Custom Director's Viewfinder Cursor (desktop fine pointers) */
-.cinema-cursor-dot,
-.cinema-cursor-ring {
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 2800;
-    opacity: 0;
-    transition: opacity 0.25s ease;
-}
-
-.cinema-cursor-dot {
-    width: 7px;
-    height: 7px;
-    margin: -3.5px 0 0 -3.5px;
-    border-radius: 50%;
-    background: var(--accent);
-    will-change: transform;
-}
-
-.cinema-cursor-ring {
-    width: 34px;
-    height: 34px;
-    margin: -17px 0 0 -17px;
-    border-radius: 50%;
-    border: 1.5px solid var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-                height 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-                margin 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-                background-color 0.26s ease,
-                opacity 0.25s ease;
-    will-change: transform;
-}
-
-.cinema-cursor-ring.is-hover {
-    width: 48px;
-    height: 48px;
-    margin: -24px 0 0 -24px;
-    background: var(--surface-chip);
-}
-
-.cinema-cursor-ring.has-label {
-    width: 60px;
-    height: 60px;
-    margin: -30px 0 0 -30px;
-    background: var(--accent);
-    border-color: var(--accent);
-    box-shadow: 0 8px 24px rgba(225, 29, 72, 0.3);
-}
-
-.cinema-cursor-label {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: #ffffff;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-}
-
-.cinema-cursor-ring.has-label .cinema-cursor-label {
-    opacity: 1;
-}
-
-body.cinema-cursor-active .cinema-cursor-dot,
-body.cinema-cursor-active .cinema-cursor-ring {
-    opacity: 1;
-}
-
-/* 4. Discrete Showreel Timecode HUD */
+/* 3. Discrete Showreel Timecode HUD */
 .cinema-timecode {
     position: fixed;
     right: 20px;
@@ -3690,8 +3593,6 @@ body.cinema-cursor-active .cinema-cursor-ring {
 }
 
 @media (max-width: 1024px) {
-    .cinema-cursor-dot,
-    .cinema-cursor-ring,
     .cinema-timecode {
         display: none !important;
     }
@@ -3700,8 +3601,6 @@ body.cinema-cursor-active .cinema-cursor-ring {
 @media (prefers-reduced-motion: reduce) {
     .cinema-curtain,
     .cinema-grain,
-    .cinema-cursor-dot,
-    .cinema-cursor-ring,
     .cinema-timecode {
         display: none !important;
     }
